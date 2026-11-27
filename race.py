@@ -169,15 +169,10 @@ def build_message(state, today, levels):
 
 
 ROASTS = [
-    "{loser} is still level {loser_lvl}. Somewhere in Stranglethorn, Hemet Nesingwary is still waiting for those panther pelts.",
-    "{loser} needed {hrs} more hours. That's not a gap, that's a raid lockout.",
-    "{loser} still has {to_go} levels to go. {winner} is already shopping for an epic mount and picking out a raid spot.",
-    "{loser}, the guild has voted. Your new title is **{loser}, Second Place Forever**.",
-    "{loser} was last seen at level {loser_lvl} in Stormwind, disenchanting greens. Enchanting is not a leveling strategy.",
     "While {winner} was killing things, {loser} was sewing Linen Bags. Tailoring gave you a bag, {loser}. It did not give you levels.",
-    "{loser} is {xp} XP behind. That's roughly every murloc in Azeroth, twice.",
-    "Thoughts and prayers to {loser}, who is {to_go} levels and an entire personality away from 60.",
-    "{loser}, there's no shame in losing. There is, however, a lot of it in losing like *this*.",
+    "Somewhere in Stranglethorn, Hemet Nesingwary is still waiting for {loser}'s panther pelts.",
+    "{loser} needed {hrs} more hours. That's not a gap, that's a raid lockout.",
+    "The guild has voted. Your new title is **{loser}, Second Place Forever**.",
 ]
 
 EPIC_LINES = [
@@ -194,7 +189,6 @@ def victory_message(ranked, day_no):
     fmt = dict(winner=winner, loser=loser, loser_lvl=loser_lvl, to_go=to_go,
                hrs=round(hours_between(loser_lvl, TARGET)),
                xp=fmt_xp(xp_at(TARGET) - xp_at(loser_lvl)))
-    roasts = random.sample(ROASTS, 3)
     title = f"🏆 DING! {winner.upper()} HAS REACHED LEVEL {TARGET}! 🏆"
     desc = "\n".join([
         random.choice(EPIC_LINES),
@@ -208,7 +202,7 @@ def victory_message(ranked, day_no):
         f"{to_go} levels, ~{fmt['hrs']} hours and ~{fmt['xp']} XP from relevance",
         "",
         "**A few words for the loser:**",
-        *[f"> {r.format(**fmt)}" for r in roasts],
+        *[f"> {r.format(**fmt)}" for r in ROASTS],
         "",
         f"GG {winner}. And {loser}... /hug. Actually no. /laugh. /point. 😂",
     ])
