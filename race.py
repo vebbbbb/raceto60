@@ -21,10 +21,11 @@ CHARACTERS = [  # (first name, surname)
     ("Kjell", "Sigve"),
 ]
 # Rough /played hours per level for an average player (~150h total to 60).
-# 1-20 is calibrated to Blizzard's WoW Forever beta average (20.5h to level 20);
-# the 1-60 total matches the common community estimate of ~150h (range 100-200h).
+# Sources (Nov 2026): Blizzard's Forever beta average was 20.5h to level 20
+# (Classic: 20.4h). Community breakdowns consistently put 20-40 at ~50h and
+# 40-60 at ~80h (one split: 20-30 ~20h, 30-40 ~30h, 40-50 ~30h, 50-60 ~50h).
 # Level L -> L+1 costs the bracket value for L's bracket.
-HOURS_PER_LEVEL = [(10, 0.75), (20, 1.35), (30, 1.6), (40, 2.5), (50, 3.5), (60, 5.5)]
+HOURS_PER_LEVEL = [(10, 0.75), (20, 1.35), (30, 2.0), (40, 3.0), (50, 3.3), (60, 4.7)]
 
 
 # Classic XP needed to go from level L to L+1 (index 0 = level 1).
