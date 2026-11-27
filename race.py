@@ -169,11 +169,12 @@ def build_message(state, today, levels):
 
 
 ROASTS = [
-    "{loser} is still level {loser_lvl}. Somewhere in the Barrens, a quest giver is still waiting for you.",
+    "{loser} is still level {loser_lvl}. Somewhere in Stranglethorn, Hemet Nesingwary is still waiting for those panther pelts.",
     "{loser} needed {hrs} more hours. That's not a gap, that's a raid lockout.",
     "{loser} still has {to_go} levels to go. {winner} is already shopping for an epic mount and picking out a raid spot.",
     "{loser}, the guild has voted. Your new title is **{loser}, Second Place Forever**.",
-    "{loser} was last seen picking flowers at level {loser_lvl}. Herbalism is not a leveling strategy.",
+    "{loser} was last seen at level {loser_lvl} in Stormwind, disenchanting greens. Enchanting is not a leveling strategy.",
+    "While {winner} was killing things, {loser} was sewing Linen Bags. Tailoring gave you a bag, {loser}. It did not give you levels.",
     "{loser} is {xp} XP behind. That's roughly every murloc in Azeroth, twice.",
     "Thoughts and prayers to {loser}, who is {to_go} levels and an entire personality away from 60.",
     "{loser}, there's no shame in losing. There is, however, a lot of it in losing like *this*.",
@@ -200,7 +201,7 @@ def victory_message(ranked, day_no):
         "",
         f"After **{day_no} days** of grinding, questing and corpse-running, "
         f"**{winner}** stands victorious at level {TARGET}. Legends will be told. "
-        f"Ballads will be sung in the Barrens chat.",
+        f"Ballads will be sung in the Goldshire inn.",
         "",
         f"🥇 **{winner}**: level {TARGET} · 100% · CHAMPION 👑",
         f"🪦 **{loser}**: level {loser_lvl} · {xp_at(loser_lvl) / TOTAL_XP:.0%} · "
