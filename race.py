@@ -27,6 +27,32 @@ CHARACTERS = [  # (first name, surname)
 HOURS_PER_LEVEL = [(10, 0.75), (20, 1.35), (30, 1.6), (40, 2.5), (50, 3.5), (60, 5.5)]
 
 
+# Classic XP needed to go from level L to L+1 (index 0 = level 1).
+XP_TO_NEXT = [
+    400, 900, 1400, 2100, 2800, 3600, 4500, 5400, 6500, 7600,
+    8800, 10100, 11400, 12900, 14400, 16000, 17700, 19400, 21300, 23200,
+    25200, 27300, 29400, 31700, 34000, 36400, 38900, 41400, 44300, 47400,
+    50800, 54500, 58600, 62800, 67100, 71600, 76100, 80800, 85700, 90700,
+    95800, 101000, 106300, 111800, 117500, 123200, 129100, 135100, 141200, 147500,
+    153900, 160400, 167100, 173900, 180800, 187900, 195000, 202300, 209800,
+]
+TOTAL_XP = sum(XP_TO_NEXT)  # 4,084,700
+
+
+def xp_at(level):
+    """Total XP earned when reaching `level` (assumes 0 XP into the level)."""
+    return sum(XP_TO_NEXT[:min(level, TARGET) - 1])
+
+
+def fmt_xp(xp):
+    return f"{xp / 1e6:.2f}M" if xp >= 1e6 else f"{round(xp / 1000)}k"
+
+
+def progress_bar(frac, width=10):
+    filled = round(frac * width)
+    return "▓" * filled + "░" * (width - filled)
+
+
 def hours_between(low, high):
     """Approximate average /played hours to go from level `low` to `high`."""
     total = 0.0
@@ -114,7 +140,9 @@ def build_message(state, today, levels):
         gained = lvl - prev.get(name, lvl)
         gain_txt = f"+{gained} last 24h" if gained else "no change last 24h"
         to_go = f"{TARGET - lvl} levels to go" if lvl < TARGET else "**DONE!**"
-        lines.append(f"{medals[i] if i < 3 else '•'} **{name}**: level {lvl} ({gain_txt}) · {to_go}")
+        frac = xp_at(lvl) / TOTAL_XP
+        lines.append(f"{medals[i] if i < 3 else '•'} **{name}**: level {lvl} ({gain_txt})\n"
+                     f"{progress_bar(frac)} {frac:.0%} of the way to {TARGET} · {to_go}")
 
     lead = ranked[0][1] - ranked[1][1]
     if lead == 0:
@@ -122,8 +150,10 @@ def build_message(state, today, levels):
     else:
         gap = hours_between(ranked[1][1], ranked[0][1])
         lines.append(f"\n{ranked[0][0]} leads by {lead} level{'s' if lead != 1 else ''}. "
-                     f"{ranked[1][0]} is roughly **{round(gap)} hours** of average playtime behind ⏱️")
+                     f"{ranked[1][0]} is roughly **{round(gap)} hours** of average playtime "
+                     f"and **~{fmt_xp(xp_at(ranked[0][1]) - xp_at(ranked[1][1]))} XP** behind ⏱️")
     lines.extend(gap_trend(prev, levels))
+    lines.append("-# XP and hours are estimates based on level only.")
 
     title = f"🏁 Race to {TARGET}: Day {day_no}"
     finishers = [n for n, l in ranked if l >= TARGET]
