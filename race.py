@@ -20,9 +20,11 @@ CHARACTERS = [  # (first name, surname)
     ("Rune", "Røykepause"),
     ("Kjell", "Sigve"),
 ]
-# Rough /played hours per level for an average player (~143h total to 60).
-# Level L -> L+1 costs HOURS_PER_LEVEL bracket value for L's bracket.
-HOURS_PER_LEVEL = [(10, 0.3), (20, 0.9), (30, 1.6), (40, 2.5), (50, 3.5), (60, 5.5)]
+# Rough /played hours per level for an average player (~150h total to 60).
+# 1-20 is calibrated to Blizzard's WoW Forever beta average (20.5h to level 20);
+# the 1-60 total matches the common community estimate of ~150h (range 100-200h).
+# Level L -> L+1 costs the bracket value for L's bracket.
+HOURS_PER_LEVEL = [(10, 0.75), (20, 1.35), (30, 1.6), (40, 2.5), (50, 3.5), (60, 5.5)]
 
 
 def hours_between(low, high):
