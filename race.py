@@ -73,7 +73,7 @@ def build_message(state, today, levels):
     lines = []
     for i, (name, lvl) in enumerate(ranked):
         gained = lvl - prev.get(name, lvl)
-        gain_txt = f"+{gained} today" if gained else "no change today"
+        gain_txt = f"+{gained} last 24h" if gained else "no change last 24h"
         to_go = f"{TARGET - lvl} levels to go" if lvl < TARGET else "**DONE!**"
         lines.append(f"{medals[i] if i < 3 else '•'} **{name}**: level {lvl} ({gain_txt}) · {to_go}")
 
