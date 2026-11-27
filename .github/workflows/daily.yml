@@ -11,6 +11,11 @@ on:
         type: choice
         options: [winner-check, daily]
         default: winner-check
+      force_winner:
+        description: "Post the winner message NOW for this character (skips the Blizzard level check)"
+        type: choice
+        options: ["none", "Rune Røykepause", "Kjell Sigve"]
+        default: "none"
 
 permissions:
   contents: write
@@ -33,8 +38,11 @@ jobs:
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           MODE: ${{ github.event.schedule == '0 7 * * *' && 'daily' || inputs.mode || 'winner-check' }}
+          FORCE_WINNER: ${{ inputs.force_winner || 'none' }}
         run: |
-          if [ "$MODE" = "daily" ]; then python race.py; else python race.py --winner-check; fi
+          if [ "$FORCE_WINNER" != "none" ]; then python race.py "--force-winner=$FORCE_WINNER"
+          elif [ "$MODE" = "daily" ]; then python race.py
+          else python race.py --winner-check; fi
       - name: Save history
         run: |
           git config user.name "raceto60-bot"

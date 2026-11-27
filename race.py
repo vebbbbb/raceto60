@@ -4,6 +4,7 @@
 Env vars: BLIZZARD_CLIENT_ID, BLIZZARD_CLIENT_SECRET, DISCORD_WEBHOOK_URL
 Options:  --dry-run       print the message instead of posting, don't save state
           --winner-check  only post (the victory message) if someone has hit 60
+          --force-winner="First Last"  treat that character as level 60 and post the victory now
 """
 import base64
 import datetime
@@ -226,6 +227,12 @@ def main():
 
     token = get_token()
     levels = {f"{f} {l}": get_level(token, f, l) for f, l in CHARACTERS}
+    forced = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--force-winner=")), "")
+    if forced:
+        if forced not in levels:
+            sys.exit(f"Unknown character {forced!r}; expected one of {list(levels)}")
+        print(f"Forcing {forced} to level {TARGET} (API says {levels[forced]})")
+        levels[forced] = max(levels[forced], TARGET)
     today = datetime.date.today().isoformat()
     state["start_date"] = state["start_date"] or today
 
