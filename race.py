@@ -2,7 +2,8 @@
 """Race to 60: posts a daily level update for WoW Forever characters to Discord.
 
 Env vars: BLIZZARD_CLIENT_ID, BLIZZARD_CLIENT_SECRET, DISCORD_WEBHOOK_URL
-Options:  --dry-run  (print the message instead of posting, don't save state)
+Options:  --dry-run       print the message instead of posting, don't save state
+          --winner-check  only post (the victory message) if someone has hit 60
 """
 import base64
 import datetime
@@ -227,6 +228,10 @@ def main():
     levels = {f"{f} {l}": get_level(token, f, l) for f, l in CHARACTERS}
     today = datetime.date.today().isoformat()
     state["start_date"] = state["start_date"] or today
+
+    if "--winner-check" in sys.argv and not any(l >= TARGET for l in levels.values()):
+        print(f"No one at {TARGET} yet: {levels}")
+        return
 
     title, desc = build_message(state, today, levels)
     print(title + "\n" + desc)

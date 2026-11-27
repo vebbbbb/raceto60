@@ -2,11 +2,22 @@ name: Race to 60 daily post
 
 on:
   schedule:
-    - cron: "0 7 * * *"    # 07:00 UTC = 08:00 Norway (winter), 09:00 (summer)
-  workflow_dispatch:        # lets you run it manually from the Actions tab
+    - cron: "0 7 * * *"      # daily update: 07:00 UTC = 08:00 Norway (winter), 09:00 (summer)
+    - cron: "*/15 * * * *"   # winner check: posts only when someone hits 60
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "winner-check = post only if someone is 60 · daily = post the normal update"
+        type: choice
+        options: [winner-check, daily]
+        default: winner-check
 
 permissions:
   contents: write
+
+concurrency:
+  group: raceto60
+  cancel-in-progress: false
 
 jobs:
   post:
@@ -21,11 +32,15 @@ jobs:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: python race.py
+          MODE: ${{ github.event.schedule == '0 7 * * *' && 'daily' || inputs.mode || 'winner-check' }}
+        run: |
+          if [ "$MODE" = "daily" ]; then python race.py; else python race.py --winner-check; fi
       - name: Save history
         run: |
           git config user.name "raceto60-bot"
           git config user.email "raceto60-bot@users.noreply.github.com"
           git add state.json
-          git diff --cached --quiet || git commit -m "Daily level snapshot"
+          git diff --cached --quiet && exit 0
+          git commit -m "Level snapshot"
+          git pull --rebase
           git push
