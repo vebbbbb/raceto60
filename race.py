@@ -77,6 +77,28 @@ def load_state():
         return {"start_date": None, "history": {}, "winner": None}
 
 
+def gap_trend(prev, levels):
+    """Describe how the playtime gap changed since the previous snapshot."""
+    if len(prev) < 2 or any(n not in prev for n in levels):
+        return []
+    (a, a_now), (b, b_now) = levels.items()
+    def signed_gap(la, lb):  # positive = a ahead
+        return hours_between(lb, la) if la >= lb else -hours_between(la, lb)
+    old, new = signed_gap(prev[a], prev[b]), signed_gap(a_now, b_now)
+    if old * new < 0 or (old == 0) != (new == 0):
+        if new == 0:
+            return ["🤝 The gap is closed. Dead even!"]
+        leader = a if new > 0 else b
+        return [f"🔄 **{leader} took the lead** since yesterday!"]
+    change = abs(new) - abs(old)
+    trailer = b if new > 0 else a
+    if abs(change) < 0.5:
+        return ["➖ The gap is unchanged since yesterday."]
+    if change > 0:
+        return [f"📈 The gap **grew** by ~{max(1, int(change + 0.5))} hours since yesterday."]
+    return [f"📉 {trailer} **closed the gap** by ~{max(1, int(-change + 0.5))} hours since yesterday!"]
+
+
 def build_message(state, today, levels):
     prev_days = sorted(d for d in state["history"] if d < today)
     prev = state["history"][prev_days[-1]] if prev_days else {}
@@ -96,9 +118,10 @@ def build_message(state, today, levels):
     if lead == 0:
         lines.append("\nNeck and neck! 👀")
     else:
-        hrs = round(hours_between(ranked[1][1], ranked[0][1]))
+        gap = hours_between(ranked[1][1], ranked[0][1])
         lines.append(f"\n{ranked[0][0]} leads by {lead} level{'s' if lead != 1 else ''}. "
-                     f"{ranked[1][0]} is roughly **{hrs} hours** of average playtime behind ⏱️")
+                     f"{ranked[1][0]} is roughly **{round(gap)} hours** of average playtime behind ⏱️")
+    lines.extend(gap_trend(prev, levels))
 
     title = f"🏁 Race to {TARGET}: Day {day_no}"
     finishers = [n for n, l in ranked if l >= TARGET]
