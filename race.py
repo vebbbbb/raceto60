@@ -160,12 +160,63 @@ def build_message(state, today, levels):
     finishers = [n for n, l in ranked if l >= TARGET]
     if finishers and not state["winner"]:
         state["winner"] = finishers[0] if len(finishers) == 1 else " & ".join(finishers)
-        title = f"🏆 {state['winner']} hit {TARGET} and WINS the race! (Day {day_no})"
+        if len(finishers) == 1:
+            return victory_message(ranked, day_no)
+        title = f"🏆 DOUBLE DING! {state['winner']} both hit {TARGET} on Day {day_no}!"
+        lines.insert(0, "Both of you, on the same day?! Nobody wins, nobody loses, "
+                        "and everybody in the guild is disappointed. Rematch on an alt. 🤝\n")
     return title, "\n".join(lines)
 
 
+ROASTS = [
+    "{loser} is still level {loser_lvl}. Somewhere in the Barrens, a quest giver is still waiting for you.",
+    "{loser} needed {hrs} more hours. That's not a gap, that's a raid lockout.",
+    "{loser} still has {to_go} levels to go. {winner} is already shopping for an epic mount and picking out a raid spot.",
+    "{loser}, the guild has voted. Your new title is **{loser}, Second Place Forever**.",
+    "{loser} was last seen picking flowers at level {loser_lvl}. Herbalism is not a leveling strategy.",
+    "{loser} is {xp} XP behind. That's roughly every murloc in Azeroth, twice.",
+    "Thoughts and prayers to {loser}, who is {to_go} levels and an entire personality away from 60.",
+    "{loser}, there's no shame in losing. There is, however, a lot of it in losing like *this*.",
+]
+
+EPIC_LINES = [
+    "⚔️ The prophecy is fulfilled. The race is OVER. ⚔️",
+    "🔥 Let it be written in the annals of Azeroth: the race is OVER. 🔥",
+    "👑 Bow before your new overlord. The race is OVER. 👑",
+]
+
+
+def victory_message(ranked, day_no):
+    import random
+    (winner, _), (loser, loser_lvl) = ranked[0], ranked[1]
+    to_go = TARGET - loser_lvl
+    fmt = dict(winner=winner, loser=loser, loser_lvl=loser_lvl, to_go=to_go,
+               hrs=round(hours_between(loser_lvl, TARGET)),
+               xp=fmt_xp(xp_at(TARGET) - xp_at(loser_lvl)))
+    roasts = random.sample(ROASTS, 3)
+    title = f"🏆 DING! {winner.upper()} HAS REACHED LEVEL {TARGET}! 🏆"
+    desc = "\n".join([
+        random.choice(EPIC_LINES),
+        "",
+        f"After **{day_no} days** of grinding, questing and corpse-running, "
+        f"**{winner}** stands victorious at level {TARGET}. Legends will be told. "
+        f"Ballads will be sung in the Barrens chat.",
+        "",
+        f"🥇 **{winner}**: level {TARGET} · 100% · CHAMPION 👑",
+        f"🪦 **{loser}**: level {loser_lvl} · {xp_at(loser_lvl) / TOTAL_XP:.0%} · "
+        f"{to_go} levels, ~{fmt['hrs']} hours and ~{fmt['xp']} XP from relevance",
+        "",
+        "**A few words for the loser:**",
+        *[f"> {r.format(**fmt)}" for r in roasts],
+        "",
+        f"GG {winner}. And {loser}... /hug. Actually no. /laugh. /point. 😂",
+    ])
+    return title, desc
+
+
 def post_discord(title, description):
-    payload = {"embeds": [{"title": title, "description": description, "color": 0xF2A900}]}
+    color = 0xFFD700 if title.startswith("🏆") else 0xF2A900
+    payload = {"embeds": [{"title": title, "description": description, "color": color}]}
     http(os.environ["DISCORD_WEBHOOK_URL"].strip(), data=json.dumps(payload).encode(),
          headers={"Content-Type": "application/json"})
 
