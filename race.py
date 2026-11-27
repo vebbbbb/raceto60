@@ -20,6 +20,19 @@ CHARACTERS = [  # (first name, surname)
     ("Rune", "Røykepause"),
     ("Kjell", "Sigve"),
 ]
+# Rough /played hours per level for an average player (~143h total to 60).
+# Level L -> L+1 costs HOURS_PER_LEVEL bracket value for L's bracket.
+HOURS_PER_LEVEL = [(10, 0.3), (20, 0.9), (30, 1.6), (40, 2.5), (50, 3.5), (60, 5.5)]
+
+
+def hours_between(low, high):
+    """Approximate average /played hours to go from level `low` to `high`."""
+    total = 0.0
+    for lvl in range(low, high):
+        total += next(h for cap, h in HOURS_PER_LEVEL if lvl < cap)
+    return total
+
+
 STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state.json")
 
 
@@ -81,7 +94,9 @@ def build_message(state, today, levels):
     if lead == 0:
         lines.append("\nNeck and neck! 👀")
     else:
-        lines.append(f"\n{ranked[0][0]} leads by {lead} level{'s' if lead != 1 else ''}.")
+        hrs = round(hours_between(ranked[1][1], ranked[0][1]))
+        lines.append(f"\n{ranked[0][0]} leads by {lead} level{'s' if lead != 1 else ''}. "
+                     f"{ranked[1][0]} is roughly **{hrs} hours** of average playtime behind ⏱️")
 
     title = f"🏁 Race to {TARGET}: Day {day_no}"
     finishers = [n for n, l in ranked if l >= TARGET]
