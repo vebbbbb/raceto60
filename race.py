@@ -32,7 +32,11 @@ def http(url, data=None, headers=None):
 
 
 def get_token():
-    cid, secret = os.environ["BLIZZARD_CLIENT_ID"], os.environ["BLIZZARD_CLIENT_SECRET"]
+    cid = os.environ.get("BLIZZARD_CLIENT_ID", "").strip()
+    secret = os.environ.get("BLIZZARD_CLIENT_SECRET", "").strip()
+    if not cid or not secret:
+        sys.exit("BLIZZARD_CLIENT_ID or BLIZZARD_CLIENT_SECRET secret is empty/missing")
+    print(f"Using client id {cid[:4]}...{cid[-4:]} ({len(cid)} chars), secret {len(secret)} chars")
     auth = base64.b64encode(f"{cid}:{secret}".encode()).decode()
     res = http(
         "https://oauth.battle.net/token",
@@ -89,7 +93,7 @@ def build_message(state, today, levels):
 
 def post_discord(title, description):
     payload = {"embeds": [{"title": title, "description": description, "color": 0xF2A900}]}
-    http(os.environ["DISCORD_WEBHOOK_URL"], data=json.dumps(payload).encode(),
+    http(os.environ["DISCORD_WEBHOOK_URL"].strip(), data=json.dumps(payload).encode(),
          headers={"Content-Type": "application/json"})
 
 
