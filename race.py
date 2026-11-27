@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Race to 60: posts a daily level update for WoW Forever characters to Discord.
+
+Env vars: BLIZZARD_CLIENT_ID, BLIZZARD_CLIENT_SECRET, DISCORD_WEBHOOK_URL
+Options:  --dry-run  (print the message instead of posting, don't save state)
+"""
+import base64
+import datetime
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+
+REGION = "eu"
+NAMESPACE = "profile-forever-eu"
+LOCALE = "en_GB"
+TARGET = 60
+CHARACTERS = [  # (first name, surname)
+    ("Rune", "Røykepause"),
+    ("Kjell", "Sigve"),
+]
+STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state.json")
+
+
+def http(url, data=None, headers=None):
+    req = urllib.request.Request(url, data=data, headers=headers or {})
+    req.add_header("User-Agent", "raceto60-bot")
+    with urllib.request.urlopen(req, timeout=30) as r:
+        body = r.read()
+        return json.loads(body) if body else None
+
+
+def get_token():
+    cid, secret = os.environ["BLIZZARD_CLIENT_ID"], os.environ["BLIZZARD_CLIENT_SECRET"]
+    auth = base64.b64encode(f"{cid}:{secret}".encode()).decode()
+    res = http(
+        "https://oauth.battle.net/token",
+        data=b"grant_type=client_credentials",
+        headers={"Authorization": f"Basic {auth}",
+                 "Content-Type": "application/x-www-form-urlencoded"},
+    )
+    return res["access_token"]
+
+
+def get_level(token, first, last):
+    slug = urllib.parse.quote(f"{first}-{last}".lower())
+    url = (f"https://{REGION}.api.blizzard.com/profile/wow/character/{slug}"
+           f"?namespace={NAMESPACE}&locale={LOCALE}")
+    return http(url, headers={"Authorization": f"Bearer {token}"})["level"]
+
+
+def load_state():
+    try:
+        with open(STATE_FILE, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {"start_date": None, "history": {}, "winner": None}
+
+
+def build_message(state, today, levels):
+    prev_days = sorted(d for d in state["history"] if d < today)
+    prev = state["history"][prev_days[-1]] if prev_days else {}
+    day_no = (datetime.date.fromisoformat(today)
+              - datetime.date.fromisoformat(state["start_date"])).days + 1
+
+    ranked = sorted(levels.items(), key=lambda kv: -kv[1])
+    medals = ["🥇", "🥈", "🥉"]
+    lines = []
+    for i, (name, lvl) in enumerate(ranked):
+        gained = lvl - prev.get(name, lvl)
+        gain_txt = f"+{gained} today" if gained else "no change today"
+        to_go = f"{TARGET - lvl} levels to go" if lvl < TARGET else "**DONE!**"
+        lines.append(f"{medals[i] if i < 3 else '•'} **{name}**: level {lvl} ({gain_txt}) · {to_go}")
+
+    lead = ranked[0][1] - ranked[1][1]
+    if lead == 0:
+        lines.append("\nNeck and neck! 👀")
+    else:
+        lines.append(f"\n{ranked[0][0]} leads by {lead} level{'s' if lead != 1 else ''}.")
+
+    title = f"🏁 Race to {TARGET}: Day {day_no}"
+    finishers = [n for n, l in ranked if l >= TARGET]
+    if finishers and not state["winner"]:
+        state["winner"] = finishers[0] if len(finishers) == 1 else " & ".join(finishers)
+        title = f"🏆 {state['winner']} hit {TARGET} and WINS the race! (Day {day_no})"
+    return title, "\n".join(lines)
+
+
+def post_discord(title, description):
+    payload = {"embeds": [{"title": title, "description": description, "color": 0xF2A900}]}
+    http(os.environ["DISCORD_WEBHOOK_URL"], data=json.dumps(payload).encode(),
+         headers={"Content-Type": "application/json"})
+
+
+def main():
+    dry = "--dry-run" in sys.argv
+    state = load_state()
+    if state.get("winner") and not dry:
+        print(f"Race already won by {state['winner']}; nothing to post.")
+        return
+
+    token = get_token()
+    levels = {f"{f} {l}": get_level(token, f, l) for f, l in CHARACTERS}
+    today = datetime.date.today().isoformat()
+    state["start_date"] = state["start_date"] or today
+
+    title, desc = build_message(state, today, levels)
+    print(title + "\n" + desc)
+    if dry:
+        return
+    post_discord(title, desc)
+    state["history"][today] = levels
+    with open(STATE_FILE, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=2)
+
+
+if __name__ == "__main__":
+    main()
