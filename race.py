@@ -94,9 +94,11 @@ def gap_trend(prev, levels):
     trailer = b if new > 0 else a
     if abs(change) < 0.5:
         return ["➖ The gap is unchanged since yesterday."]
+    h = max(1, int(abs(change) + 0.5))
+    hours = f"{h} hour{'s' if h != 1 else ''}"
     if change > 0:
-        return [f"📈 The gap **grew** by ~{max(1, int(change + 0.5))} hours since yesterday."]
-    return [f"📉 {trailer} **closed the gap** by ~{max(1, int(-change + 0.5))} hours since yesterday!"]
+        return [f"📈 The gap **grew** by ~{hours} since yesterday."]
+    return [f"📉 {trailer} **closed the gap** by ~{hours} since yesterday!"]
 
 
 def build_message(state, today, levels):
