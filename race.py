@@ -13,11 +13,14 @@ import os
 import sys
 import urllib.parse
 import urllib.request
+from zoneinfo import ZoneInfo
 
 REGION = "eu"
 NAMESPACE = "profile-forever-eu"
 LOCALE = "en_GB"
 TARGET = 60
+TIMEZONE = ZoneInfo("Europe/Oslo")
+DAILY_HOUR = 8  # daily update is due from 08:00 local time
 CHARACTERS = [  # (first name, surname)
     ("Rune", "Røykepause"),
     ("Kjell", "Sigve"),
@@ -233,7 +236,15 @@ def main():
             sys.exit(f"Unknown character {forced!r}; expected one of {list(levels)}")
         print(f"Forcing {forced} to level {TARGET} (API says {levels[forced]})")
         levels[forced] = max(levels[forced], TARGET)
-    today = datetime.date.today().isoformat()
+    now = datetime.datetime.now(TIMEZONE)
+    today = now.date().isoformat()
+    if "--auto" in sys.argv:
+        # Any run (GitHub drops many scheduled runs) posts the daily update if it's
+        # due and not yet posted today; otherwise it only checks for a winner.
+        if now.hour >= DAILY_HOUR and today not in state["history"]:
+            print("Daily update is due; posting it.")
+        else:
+            sys.argv.append("--winner-check")
     state["start_date"] = state["start_date"] or today
 
     if "--winner-check" in sys.argv and not any(l >= TARGET for l in levels.values()):

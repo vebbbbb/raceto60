@@ -2,15 +2,18 @@ name: Race to 60 daily post
 
 on:
   schedule:
-    - cron: "0 7 * * *"      # daily update: 07:00 UTC = 08:00 Norway (winter), 09:00 (summer)
-    - cron: "*/15 * * * *"   # winner check: posts only when someone hits 60
+    # Every run is "auto": posts the daily update once per day from 08:00 Oslo time
+    # (whichever run comes first, since GitHub drops many scheduled runs), and
+    # otherwise only posts if someone has hit 60.
+    - cron: "0 7 * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
       mode:
-        description: "winner-check = post only if someone is 60 · daily = post the normal update"
+        description: "auto = daily update if due, else winner check · daily = force the normal update · winner-check = post only if someone is 60"
         type: choice
-        options: [winner-check, daily]
-        default: winner-check
+        options: [auto, daily, winner-check]
+        default: auto
       force_winner:
         description: "Post the winner message NOW for this character (skips the Blizzard level check)"
         type: choice
@@ -37,12 +40,13 @@ jobs:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          MODE: ${{ github.event.schedule == '0 7 * * *' && 'daily' || inputs.mode || 'winner-check' }}
+          MODE: ${{ inputs.mode || 'auto' }}
           FORCE_WINNER: ${{ inputs.force_winner || 'none' }}
         run: |
           if [ "$FORCE_WINNER" != "none" ]; then python race.py "--force-winner=$FORCE_WINNER"
           elif [ "$MODE" = "daily" ]; then python race.py
-          else python race.py --winner-check; fi
+          elif [ "$MODE" = "winner-check" ]; then python race.py --winner-check
+          else python race.py --auto; fi
       - name: Save history
         run: |
           git config user.name "raceto60-bot"
