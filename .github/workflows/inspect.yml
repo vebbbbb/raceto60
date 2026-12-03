@@ -19,4 +19,4 @@ jobs:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
           CHARS: ${{ inputs.characters }}
-        run: python tools/inspect.py "$CHARS"
+        run: python tools/inspect.py "$CHARS" --equipment

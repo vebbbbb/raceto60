@@ -19,5 +19,13 @@ for full in sys.argv[1].split(","):
         keep["guild"] = (p.get("guild") or {}).get("name")
         keep["keys"] = sorted(p.keys())
         print("CHAR", full, json.dumps(keep, ensure_ascii=False))
+        if "--equipment" in sys.argv:
+            eq = race.http(url.replace(f"/character/{slug}?", f"/character/{slug}/equipment?"),
+                           headers={"Authorization": f"Bearer {token}"})
+            items = eq.get("equipped_items", [])
+            print("EQKEYS", sorted(eq.keys()), "ITEMKEYS", sorted(items[0].keys()) if items else None)
+            for it in items:
+                print("ITEM", (it.get("slot") or {}).get("type"), (it.get("quality") or {}).get("type"),
+                      (it.get("level") or {}).get("value"), it.get("name"))
     except urllib.error.HTTPError as e:
         print("CHAR", full, "ERROR", e.code)
