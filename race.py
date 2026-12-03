@@ -25,12 +25,10 @@ CHARACTERS = [  # (first name, surname)
     ("Rune", "Røykepause"),
     ("Kjell", "Sigve"),
 ]
-# Rough /played hours per level for an average player (~150h total to 60).
-# Sources (Nov 2026): Blizzard's Forever beta average was 20.5h to level 20
-# (Classic: 20.4h). Community breakdowns consistently put 20-40 at ~50h and
-# 40-60 at ~80h (one split: 20-30 ~20h, 30-40 ~30h, 40-50 ~30h, 50-60 ~50h).
-# Level L -> L+1 costs the bracket value for L's bracket.
-HOURS_PER_LEVEL = [(10, 0.75), (20, 1.35), (30, 2.0), (40, 3.0), (50, 3.3), (60, 4.7)]
+# Leveling speed model: XP per hour grows with level (mob XP scales with level).
+# 1150 * level gives ~64k XP/h at level 56, a commonly quoted steady rate, and
+# ~3.1h for 59->60 (the fastest racers reported ~2.5h). Lower = slower estimates.
+XP_PER_HOUR_PER_LEVEL = 1150
 
 
 # Classic XP needed to go from level L to L+1 (index 0 = level 1).
@@ -60,11 +58,8 @@ def progress_bar(frac, width=10):
 
 
 def hours_between(low, high):
-    """Approximate average /played hours to go from level `low` to `high`."""
-    total = 0.0
-    for lvl in range(low, high):
-        total += next(h for cap, h in HOURS_PER_LEVEL if lvl < cap)
-    return total
+    """Approximate /played hours to go from level `low` to `high`."""
+    return sum(XP_TO_NEXT[lvl - 1] / (XP_PER_HOUR_PER_LEVEL * lvl) for lvl in range(low, high))
 
 
 STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state.json")
