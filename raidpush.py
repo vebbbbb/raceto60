@@ -17,7 +17,7 @@ import urllib.parse
 
 import race
 
-RAID_DATE = datetime.date(2026, 12, 10)  # raid opens at midnight on the 9th; first raid night is the 10th
+RAID_DATE = datetime.date(2026, 12, 9)  # first raid night: Wednesday 9 Dec
 ROSTER = [  # (first name, surname)
     ("Ma", "Moon"), ("Bronda", "Brightshield"), ("Jopindo", "Moonblade"),
     ("Veb", "Ragnvaldjord"), ("Zizka", "Druid"), ("Lynøkså", "Stormblessed"),
