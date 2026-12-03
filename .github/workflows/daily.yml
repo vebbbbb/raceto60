@@ -10,9 +10,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "auto = daily update if due, else winner check · daily = force the normal update · winner-check = post only if someone is 60"
+        description: "auto = whatever is due · daily = force race update · winner-check = post only if someone is 60 · raidpush-now = post Push for 60 recap now · raidpush-preview = print recap in the log, no post"
         type: choice
-        options: [auto, daily, winner-check]
+        options: [auto, daily, winner-check, raidpush-now, raidpush-preview]
         default: auto
       force_winner:
         description: "Post the winner message NOW for this character (skips the Blizzard level check)"
@@ -46,12 +46,21 @@ jobs:
           if [ "$FORCE_WINNER" != "none" ]; then python race.py "--force-winner=$FORCE_WINNER"
           elif [ "$MODE" = "daily" ]; then python race.py
           elif [ "$MODE" = "winner-check" ]; then python race.py --winner-check
+          elif [ "$MODE" = "raidpush-now" ]; then python raidpush.py --force
+          elif [ "$MODE" = "raidpush-preview" ]; then python raidpush.py --force --dry-run
           else python race.py --auto; fi
+      - name: Push for 60 recap (starts after the race winner is posted)
+        if: ${{ !startsWith(inputs.mode, 'raidpush') }}
+        env:
+          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
+          BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python raidpush.py --auto
       - name: Save history
         run: |
           git config user.name "raceto60-bot"
           git config user.email "raceto60-bot@users.noreply.github.com"
-          git add state.json
+          git add state.json raidpush_state.json 2>/dev/null || git add state.json
           git diff --cached --quiet && exit 0
           git commit -m "Level snapshot"
           git pull --rebase
