@@ -1,0 +1,22 @@
+name: Inspect characters (no Discord post)
+
+on:
+  workflow_dispatch:
+    inputs:
+      characters:
+        description: "Comma-separated 'First Last' names"
+        required: true
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
+          BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+          CHARS: ${{ inputs.characters }}
+        run: python tools/inspect.py "$CHARS"
