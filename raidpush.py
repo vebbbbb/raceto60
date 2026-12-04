@@ -154,6 +154,11 @@ def main():
             chars[f"{f} {l}"] = get_profile(token, f, l)
         except urllib.error.HTTPError as e:
             print(f"Could not fetch {f} {l}: HTTP {e.code}")
+    # The race winner was announced as 60 (possibly forced before Blizzard's API
+    # caught up), so count them as 60 here too.
+    winner = race.load_state().get("winner")
+    if winner in chars and chars[winner]["level"] < race.TARGET:
+        chars[winner].update(level=race.TARGET, xp=0)
     title, desc = build_message(state, today, chars, int(now.timestamp()))
     print(title + "\n" + desc)
     if dry:
