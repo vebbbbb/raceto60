@@ -9,7 +9,7 @@
       "Bronda Brightshield": {
         "level": 60,
         "xp": 0,
-        "last_login": 1796391718
+        "last_login": 1796396954
       },
       "Jopindo Moonblade": {
         "level": 60,
@@ -32,8 +32,8 @@
         "last_login": 1796385155
       },
       "Rune Røykepause": {
-        "level": 59,
-        "xp": 165664,
+        "level": 60,
+        "xp": 0,
         "last_login": 1796366663
       },
       "Kjell Sigve": {
@@ -57,7 +57,8 @@
     "Ma Moon",
     "Bronda Brightshield",
     "Jopindo Moonblade",
-    "Veb Ragnvaldjord"
+    "Veb Ragnvaldjord",
+    "Rune Røykepause"
   ],
   "all_ready": false
 }
