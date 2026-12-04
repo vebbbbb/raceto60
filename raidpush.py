@@ -64,6 +64,36 @@ def load_state():
         return {"history": {}, "ding_order": list(KNOWN_DING_ORDER)}
 
 
+LAST_AGAIN = [
+    "🐢 Last place: **{loser}**. Lost the race, now losing the Push for 60. Consistency is a skill too.",
+    "🐢 Last place: **{loser}**. Second place in a two-man race, last place in a ten-man push. Impressive range.",
+    "🐢 Last place: **{loser}**. Will you be last here as well? The answer appears to be yes.",
+    "🐢 Last place: **{loser}**. At this point it's not a position, it's a lifestyle.",
+]
+
+
+def race_loser():
+    st = race.load_state()
+    names = [f"{f} {l}" for f, l in race.CHARACTERS]
+    return next((n for n in names if st.get("winner") and n != st["winner"]), None)
+
+
+def last_place_line(rest, chars, today):
+    """Call out whoever is furthest from 60, with extra love for the race loser."""
+    if len(rest) < 2:
+        return []
+    order = sorted(rest, key=lambda n: total_xp(chars[n]))
+    last, loser = order[0], race_loser()
+    if last == loser:
+        return [LAST_AGAIN[datetime.date.fromisoformat(today).toordinal() % len(LAST_AGAIN)]
+                .format(loser=loser)]
+    if loser in rest:
+        ahead = total_xp(chars[loser]) - total_xp(chars[last])
+        return [f"🐢 Last place: **{last}**. {loser} is only {race.fmt_xp(ahead)} XP ahead. "
+                f"Will you be last here as well, {loser.split()[0]}? 👀"]
+    return [f"🐢 Last place: **{last}**"]
+
+
 def build_message(state, today, chars, now_ts):
     days_left = (RAID_DATE - datetime.date.fromisoformat(today)).days
     prev_days = sorted(d for d in state["history"] if d < today)
@@ -119,6 +149,7 @@ def build_message(state, today, chars, now_ts):
         off_h = (now_ts - chars[slacker]["last_login"]) / 3600
         if off_h >= SLACKER_HOURS:
             lines.append(f"💤 Slacker of the day: **{slacker}** (last online {off_h:.0f}h ago)")
+    lines.extend(last_place_line(rest, chars, today))
     if not rest:
         lines.append("🎉 **EVERYONE IS 60!** The whole roster is raid-ready. See you in the raid! ⚔️")
     elif days_left <= 0:
