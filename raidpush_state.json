@@ -103,6 +103,58 @@
         "xp": 95248,
         "last_login": 1796430392
       }
+    },
+    "2026-12-06": {
+      "Ma Moon": {
+        "level": 60,
+        "xp": 0,
+        "last_login": 1796554397
+      },
+      "Bronda Brightshield": {
+        "level": 60,
+        "xp": 0,
+        "last_login": 1796530165
+      },
+      "Jopindo Moonblade": {
+        "level": 60,
+        "xp": 0,
+        "last_login": 1796553351
+      },
+      "Veb Ragnvaldjord": {
+        "level": 60,
+        "xp": 0,
+        "last_login": 1796562428
+      },
+      "Zizka Druid": {
+        "level": 60,
+        "xp": 0,
+        "last_login": 1796520196
+      },
+      "Lynøkså Stormblessed": {
+        "level": 52,
+        "xp": 14245,
+        "last_login": 1796555803
+      },
+      "Rune Røykepause": {
+        "level": 60,
+        "xp": 0,
+        "last_login": 1796559257
+      },
+      "Kjell Sigve": {
+        "level": 52,
+        "xp": 75982,
+        "last_login": 1796521222
+      },
+      "Arve Benito": {
+        "level": 59,
+        "xp": 56997,
+        "last_login": 1796499792
+      },
+      "Cake Thecat": {
+        "level": 51,
+        "xp": 83564,
+        "last_login": 1796483877
+      }
     }
   },
   "ding_order": [
@@ -110,7 +162,8 @@
     "Bronda Brightshield",
     "Jopindo Moonblade",
     "Veb Ragnvaldjord",
-    "Rune Røykepause"
+    "Rune Røykepause",
+    "Zizka Druid"
   ],
   "all_ready": false
 }
