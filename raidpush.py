@@ -17,7 +17,7 @@ import urllib.parse
 
 import race
 
-RAID_DATE = datetime.date(2026, 12, 9)  # first raid night: Wednesday 9 Dec
+RAID_DATE = datetime.date(2026, 12, 13)  # goal: 10-man raid on Sunday 13 Dec
 ROSTER = [  # (first name, surname)
     ("Ma", "Moon"), ("Bronda", "Brightshield"), ("Jopindo", "Moonblade"),
     ("Veb", "Ragnvaldjord"), ("Zizka", "Druid"), ("Lynøkså", "Stormblessed"),
@@ -108,9 +108,10 @@ def build_message(state, today, chars, now_ts):
     guild = sum(total_xp(c) for c in chars.values()) / (race.TOTAL_XP * len(chars))
 
     if days_left > 0:
-        title = f"⚔️ Push for 60: {days_left} day{'s' if days_left != 1 else ''} until raid night"
+        title = (f"⚔️ Push for 60: {days_left} day{'s' if days_left != 1 else ''} "
+                 f"until the 10-man raid on Sunday")
     else:
-        title = "⚔️ RAID NIGHT! Final Push for 60 recap"
+        title = "⚔️ RAID DAY! Final Push for 60 recap"
     lines = [f"Guild progress {race.progress_bar(guild)} **{guild:.0%}** · "
              f"Raid-ready: **{len(ready)}/{len(chars)}**", ""]
 
