@@ -1,0 +1,944 @@
+{
+  "_notes": [
+    "class -> spec -> slot -> {name, recipeId}. recipeId must be an Enchanting recipe id from recipes.json, or null for enchants that are not enchanter formulas.",
+    "Slot names: Head, Shoulder, Necklace, Back, Chest, Wrist, Hands, Legs, Feet, Main Hand, Off Hand, Two-Hand, Shield, Off-Hand Item, Ranged.",
+    "\"_unverified\": true on a spec = the picks are a first draft from guide summaries and Classic knowledge; an officer should check them against current Forever guides.",
+    "Changing an enchant for a slot resets that slot's 'have' tick for players of that spec (by design)."
+  ],
+  "Warrior": {
+    "Arms": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Strength",
+        "recipeId": "ench-necklace-strength"
+      },
+      "Back": {
+        "name": "Agility",
+        "recipeId": "ench-cloak-agility"
+      },
+      "Chest": {
+        "name": "Greater Stats",
+        "recipeId": "ench-chest-greater-stats"
+      },
+      "Wrist": {
+        "name": "Superior Strength",
+        "recipeId": "ench-bracer-superior-strength"
+      },
+      "Hands": {
+        "name": "Superior Strength",
+        "recipeId": "ench-gloves-superior-strength"
+      },
+      "Feet": {
+        "name": "Greater Agility",
+        "recipeId": "ench-boots-greater-agility"
+      },
+      "Two-Hand": {
+        "name": "Crusader",
+        "recipeId": "ench-weapon-crusader"
+      }
+    },
+    "Fury": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Strength",
+        "recipeId": "ench-necklace-strength"
+      },
+      "Back": {
+        "name": "Agility",
+        "recipeId": "ench-cloak-agility"
+      },
+      "Chest": {
+        "name": "Greater Stats",
+        "recipeId": "ench-chest-greater-stats"
+      },
+      "Wrist": {
+        "name": "Superior Strength",
+        "recipeId": "ench-bracer-superior-strength"
+      },
+      "Hands": {
+        "name": "Superior Strength",
+        "recipeId": "ench-gloves-superior-strength"
+      },
+      "Feet": {
+        "name": "Greater Agility",
+        "recipeId": "ench-boots-greater-agility"
+      },
+      "Main Hand": {
+        "name": "Crusader",
+        "recipeId": "ench-weapon-crusader"
+      },
+      "Off Hand": {
+        "name": "Crusader",
+        "recipeId": "ench-weapon-crusader"
+      }
+    },
+    "Protection": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Deflection",
+        "recipeId": "ench-necklace-deflection"
+      },
+      "Back": {
+        "name": "Superior Defense",
+        "recipeId": "ench-cloak-superior-defense"
+      },
+      "Chest": {
+        "name": "Major Stamina",
+        "recipeId": "ench-chest-major-stamina"
+      },
+      "Wrist": {
+        "name": "Superior Stamina",
+        "recipeId": "ench-bracer-superior-stamina"
+      },
+      "Hands": {
+        "name": "Superior Agility",
+        "recipeId": "ench-gloves-superior-agility"
+      },
+      "Feet": {
+        "name": "Greater Stamina",
+        "recipeId": "ench-boots-greater-stamina"
+      },
+      "Main Hand": {
+        "name": "Crusader",
+        "recipeId": "ench-weapon-crusader"
+      },
+      "Shield": {
+        "name": "Greater Stamina",
+        "recipeId": "ench-shield-greater-stamina"
+      }
+    }
+  },
+  "Paladin": {
+    "Holy": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Healing Power",
+        "recipeId": "ench-necklace-healing-power"
+      },
+      "Back": {
+        "name": "Superior Defense",
+        "recipeId": "ench-cloak-superior-defense"
+      },
+      "Chest": {
+        "name": "Major Intellect",
+        "recipeId": "ench-chest-major-intellect"
+      },
+      "Wrist": {
+        "name": "Healing Power",
+        "recipeId": "ench-bracer-healing-power"
+      },
+      "Hands": {
+        "name": "Healing Power",
+        "recipeId": "ench-gloves-healing-power"
+      },
+      "Feet": {
+        "name": "Greater Stamina",
+        "recipeId": "ench-boots-greater-stamina"
+      },
+      "Main Hand": {
+        "name": "Healing Power",
+        "recipeId": "ench-weapon-healing-power"
+      },
+      "Shield": {
+        "name": "Greater Stamina",
+        "recipeId": "ench-shield-greater-stamina"
+      }
+    },
+    "Protection": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Deflection",
+        "recipeId": "ench-necklace-deflection"
+      },
+      "Back": {
+        "name": "Superior Defense",
+        "recipeId": "ench-cloak-superior-defense"
+      },
+      "Chest": {
+        "name": "Major Stamina",
+        "recipeId": "ench-chest-major-stamina"
+      },
+      "Wrist": {
+        "name": "Superior Stamina",
+        "recipeId": "ench-bracer-superior-stamina"
+      },
+      "Hands": {
+        "name": "Holy Power",
+        "recipeId": "ench-gloves-holy-power"
+      },
+      "Feet": {
+        "name": "Greater Stamina",
+        "recipeId": "ench-boots-greater-stamina"
+      },
+      "Main Hand": {
+        "name": "Spell Power",
+        "recipeId": "ench-weapon-spell-power"
+      },
+      "Shield": {
+        "name": "Greater Stamina",
+        "recipeId": "ench-shield-greater-stamina"
+      }
+    },
+    "Retribution": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Strength",
+        "recipeId": "ench-necklace-strength"
+      },
+      "Back": {
+        "name": "Agility",
+        "recipeId": "ench-cloak-agility"
+      },
+      "Chest": {
+        "name": "Greater Stats",
+        "recipeId": "ench-chest-greater-stats"
+      },
+      "Wrist": {
+        "name": "Superior Strength",
+        "recipeId": "ench-bracer-superior-strength"
+      },
+      "Hands": {
+        "name": "Superior Strength",
+        "recipeId": "ench-gloves-superior-strength"
+      },
+      "Feet": {
+        "name": "Greater Agility",
+        "recipeId": "ench-boots-greater-agility"
+      },
+      "Two-Hand": {
+        "name": "Crusader",
+        "recipeId": "ench-weapon-crusader"
+      }
+    }
+  },
+  "Hunter": {
+    "Beast Mastery": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Agility",
+        "recipeId": "ench-necklace-agility"
+      },
+      "Back": {
+        "name": "Agility",
+        "recipeId": "ench-cloak-agility"
+      },
+      "Chest": {
+        "name": "Greater Stats",
+        "recipeId": "ench-chest-greater-stats"
+      },
+      "Wrist": {
+        "name": "Superior Agility",
+        "recipeId": "ench-bracer-superior-agility"
+      },
+      "Hands": {
+        "name": "Superior Agility",
+        "recipeId": "ench-gloves-superior-agility"
+      },
+      "Feet": {
+        "name": "Greater Agility",
+        "recipeId": "ench-boots-greater-agility"
+      },
+      "Two-Hand": {
+        "name": "Agility (2H)",
+        "recipeId": "ench-two-hand-agility-2h"
+      }
+    },
+    "Marksmanship": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Agility",
+        "recipeId": "ench-necklace-agility"
+      },
+      "Back": {
+        "name": "Agility",
+        "recipeId": "ench-cloak-agility"
+      },
+      "Chest": {
+        "name": "Greater Stats",
+        "recipeId": "ench-chest-greater-stats"
+      },
+      "Wrist": {
+        "name": "Superior Agility",
+        "recipeId": "ench-bracer-superior-agility"
+      },
+      "Hands": {
+        "name": "Superior Agility",
+        "recipeId": "ench-gloves-superior-agility"
+      },
+      "Feet": {
+        "name": "Greater Agility",
+        "recipeId": "ench-boots-greater-agility"
+      },
+      "Two-Hand": {
+        "name": "Agility (2H)",
+        "recipeId": "ench-two-hand-agility-2h"
+      }
+    },
+    "Survival": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Agility",
+        "recipeId": "ench-necklace-agility"
+      },
+      "Back": {
+        "name": "Agility",
+        "recipeId": "ench-cloak-agility"
+      },
+      "Chest": {
+        "name": "Greater Stats",
+        "recipeId": "ench-chest-greater-stats"
+      },
+      "Wrist": {
+        "name": "Superior Agility",
+        "recipeId": "ench-bracer-superior-agility"
+      },
+      "Hands": {
+        "name": "Superior Agility",
+        "recipeId": "ench-gloves-superior-agility"
+      },
+      "Feet": {
+        "name": "Greater Agility",
+        "recipeId": "ench-boots-greater-agility"
+      },
+      "Two-Hand": {
+        "name": "Agility (2H)",
+        "recipeId": "ench-two-hand-agility-2h"
+      }
+    }
+  },
+  "Rogue": {
+    "Assassination": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Agility",
+        "recipeId": "ench-necklace-agility"
+      },
+      "Back": {
+        "name": "Agility",
+        "recipeId": "ench-cloak-agility"
+      },
+      "Chest": {
+        "name": "Greater Stats",
+        "recipeId": "ench-chest-greater-stats"
+      },
+      "Wrist": {
+        "name": "Superior Agility",
+        "recipeId": "ench-bracer-superior-agility"
+      },
+      "Hands": {
+        "name": "Superior Agility",
+        "recipeId": "ench-gloves-superior-agility"
+      },
+      "Feet": {
+        "name": "Greater Agility",
+        "recipeId": "ench-boots-greater-agility"
+      },
+      "Main Hand": {
+        "name": "Superior Striking",
+        "recipeId": "ench-weapon-superior-striking"
+      },
+      "Off Hand": {
+        "name": "Crusader",
+        "recipeId": "ench-weapon-crusader"
+      }
+    },
+    "Combat": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Agility",
+        "recipeId": "ench-necklace-agility"
+      },
+      "Back": {
+        "name": "Agility",
+        "recipeId": "ench-cloak-agility"
+      },
+      "Chest": {
+        "name": "Greater Stats",
+        "recipeId": "ench-chest-greater-stats"
+      },
+      "Wrist": {
+        "name": "Superior Agility",
+        "recipeId": "ench-bracer-superior-agility"
+      },
+      "Hands": {
+        "name": "Superior Agility",
+        "recipeId": "ench-gloves-superior-agility"
+      },
+      "Feet": {
+        "name": "Greater Agility",
+        "recipeId": "ench-boots-greater-agility"
+      },
+      "Main Hand": {
+        "name": "Crusader",
+        "recipeId": "ench-weapon-crusader"
+      },
+      "Off Hand": {
+        "name": "Crusader",
+        "recipeId": "ench-weapon-crusader"
+      }
+    },
+    "Subtlety": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Agility",
+        "recipeId": "ench-necklace-agility"
+      },
+      "Back": {
+        "name": "Agility",
+        "recipeId": "ench-cloak-agility"
+      },
+      "Chest": {
+        "name": "Greater Stats",
+        "recipeId": "ench-chest-greater-stats"
+      },
+      "Wrist": {
+        "name": "Superior Agility",
+        "recipeId": "ench-bracer-superior-agility"
+      },
+      "Hands": {
+        "name": "Superior Agility",
+        "recipeId": "ench-gloves-superior-agility"
+      },
+      "Feet": {
+        "name": "Greater Agility",
+        "recipeId": "ench-boots-greater-agility"
+      },
+      "Main Hand": {
+        "name": "Superior Striking",
+        "recipeId": "ench-weapon-superior-striking"
+      },
+      "Off Hand": {
+        "name": "Crusader",
+        "recipeId": "ench-weapon-crusader"
+      }
+    }
+  },
+  "Priest": {
+    "Discipline": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Healing Power",
+        "recipeId": "ench-necklace-healing-power"
+      },
+      "Back": {
+        "name": "Superior Defense",
+        "recipeId": "ench-cloak-superior-defense"
+      },
+      "Chest": {
+        "name": "Major Intellect",
+        "recipeId": "ench-chest-major-intellect"
+      },
+      "Wrist": {
+        "name": "Healing Power",
+        "recipeId": "ench-bracer-healing-power"
+      },
+      "Hands": {
+        "name": "Healing Power",
+        "recipeId": "ench-gloves-healing-power"
+      },
+      "Feet": {
+        "name": "Greater Stamina",
+        "recipeId": "ench-boots-greater-stamina"
+      },
+      "Main Hand": {
+        "name": "Healing Power",
+        "recipeId": "ench-weapon-healing-power"
+      },
+      "Off-Hand Item": {
+        "name": "Excellent Spirit",
+        "recipeId": "ench-off-hand-excellent-spirit"
+      }
+    },
+    "Holy": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Healing Power",
+        "recipeId": "ench-necklace-healing-power"
+      },
+      "Back": {
+        "name": "Superior Defense",
+        "recipeId": "ench-cloak-superior-defense"
+      },
+      "Chest": {
+        "name": "Major Intellect",
+        "recipeId": "ench-chest-major-intellect"
+      },
+      "Wrist": {
+        "name": "Healing Power",
+        "recipeId": "ench-bracer-healing-power"
+      },
+      "Hands": {
+        "name": "Healing Power",
+        "recipeId": "ench-gloves-healing-power"
+      },
+      "Feet": {
+        "name": "Greater Stamina",
+        "recipeId": "ench-boots-greater-stamina"
+      },
+      "Main Hand": {
+        "name": "Healing Power",
+        "recipeId": "ench-weapon-healing-power"
+      },
+      "Off-Hand Item": {
+        "name": "Excellent Spirit",
+        "recipeId": "ench-off-hand-excellent-spirit"
+      }
+    },
+    "Shadow": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Spell Power",
+        "recipeId": "ench-necklace-spell-power"
+      },
+      "Back": {
+        "name": "Greater Resistance",
+        "recipeId": "ench-cloak-greater-resistance"
+      },
+      "Chest": {
+        "name": "Greater Stats",
+        "recipeId": "ench-chest-greater-stats"
+      },
+      "Wrist": {
+        "name": "Greater Spellpower",
+        "recipeId": "ench-bracer-greater-spellpower"
+      },
+      "Hands": {
+        "name": "Shadow Power",
+        "recipeId": "ench-gloves-shadow-power"
+      },
+      "Feet": {
+        "name": "Greater Stamina",
+        "recipeId": "ench-boots-greater-stamina"
+      },
+      "Main Hand": {
+        "name": "Spell Power",
+        "recipeId": "ench-weapon-spell-power"
+      },
+      "Off-Hand Item": {
+        "name": "Superior Intellect",
+        "recipeId": "ench-off-hand-superior-intellect"
+      }
+    }
+  },
+  "Mage": {
+    "Arcane": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Spell Power",
+        "recipeId": "ench-necklace-spell-power"
+      },
+      "Back": {
+        "name": "Greater Resistance",
+        "recipeId": "ench-cloak-greater-resistance"
+      },
+      "Chest": {
+        "name": "Greater Stats",
+        "recipeId": "ench-chest-greater-stats"
+      },
+      "Wrist": {
+        "name": "Greater Spellpower",
+        "recipeId": "ench-bracer-greater-spellpower"
+      },
+      "Hands": {
+        "name": "Arcane Power",
+        "recipeId": "ench-gloves-arcane-power"
+      },
+      "Feet": {
+        "name": "Greater Stamina",
+        "recipeId": "ench-boots-greater-stamina"
+      },
+      "Main Hand": {
+        "name": "Spell Power",
+        "recipeId": "ench-weapon-spell-power"
+      },
+      "Off-Hand Item": {
+        "name": "Superior Intellect",
+        "recipeId": "ench-off-hand-superior-intellect"
+      }
+    },
+    "Fire": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Spell Power",
+        "recipeId": "ench-necklace-spell-power"
+      },
+      "Back": {
+        "name": "Greater Resistance",
+        "recipeId": "ench-cloak-greater-resistance"
+      },
+      "Chest": {
+        "name": "Greater Stats",
+        "recipeId": "ench-chest-greater-stats"
+      },
+      "Wrist": {
+        "name": "Greater Spellpower",
+        "recipeId": "ench-bracer-greater-spellpower"
+      },
+      "Hands": {
+        "name": "Fire Power",
+        "recipeId": "ench-gloves-fire-power"
+      },
+      "Feet": {
+        "name": "Greater Stamina",
+        "recipeId": "ench-boots-greater-stamina"
+      },
+      "Main Hand": {
+        "name": "Spell Power",
+        "recipeId": "ench-weapon-spell-power"
+      },
+      "Off-Hand Item": {
+        "name": "Superior Intellect",
+        "recipeId": "ench-off-hand-superior-intellect"
+      }
+    },
+    "Frost": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Spell Power",
+        "recipeId": "ench-necklace-spell-power"
+      },
+      "Back": {
+        "name": "Greater Resistance",
+        "recipeId": "ench-cloak-greater-resistance"
+      },
+      "Chest": {
+        "name": "Greater Stats",
+        "recipeId": "ench-chest-greater-stats"
+      },
+      "Wrist": {
+        "name": "Greater Spellpower",
+        "recipeId": "ench-bracer-greater-spellpower"
+      },
+      "Hands": {
+        "name": "Frost Power",
+        "recipeId": "ench-gloves-frost-power"
+      },
+      "Feet": {
+        "name": "Greater Stamina",
+        "recipeId": "ench-boots-greater-stamina"
+      },
+      "Main Hand": {
+        "name": "Spell Power",
+        "recipeId": "ench-weapon-spell-power"
+      },
+      "Off-Hand Item": {
+        "name": "Superior Intellect",
+        "recipeId": "ench-off-hand-superior-intellect"
+      }
+    }
+  },
+  "Warlock": {
+    "Affliction": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Spell Power",
+        "recipeId": "ench-necklace-spell-power"
+      },
+      "Back": {
+        "name": "Greater Resistance",
+        "recipeId": "ench-cloak-greater-resistance"
+      },
+      "Chest": {
+        "name": "Greater Stats",
+        "recipeId": "ench-chest-greater-stats"
+      },
+      "Wrist": {
+        "name": "Greater Spellpower",
+        "recipeId": "ench-bracer-greater-spellpower"
+      },
+      "Hands": {
+        "name": "Shadow Power",
+        "recipeId": "ench-gloves-shadow-power"
+      },
+      "Feet": {
+        "name": "Greater Stamina",
+        "recipeId": "ench-boots-greater-stamina"
+      },
+      "Main Hand": {
+        "name": "Spell Power",
+        "recipeId": "ench-weapon-spell-power"
+      },
+      "Off-Hand Item": {
+        "name": "Superior Intellect",
+        "recipeId": "ench-off-hand-superior-intellect"
+      }
+    },
+    "Demonology": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Spell Power",
+        "recipeId": "ench-necklace-spell-power"
+      },
+      "Back": {
+        "name": "Greater Resistance",
+        "recipeId": "ench-cloak-greater-resistance"
+      },
+      "Chest": {
+        "name": "Greater Stats",
+        "recipeId": "ench-chest-greater-stats"
+      },
+      "Wrist": {
+        "name": "Greater Spellpower",
+        "recipeId": "ench-bracer-greater-spellpower"
+      },
+      "Hands": {
+        "name": "Shadow Power",
+        "recipeId": "ench-gloves-shadow-power"
+      },
+      "Feet": {
+        "name": "Greater Stamina",
+        "recipeId": "ench-boots-greater-stamina"
+      },
+      "Main Hand": {
+        "name": "Spell Power",
+        "recipeId": "ench-weapon-spell-power"
+      },
+      "Off-Hand Item": {
+        "name": "Superior Intellect",
+        "recipeId": "ench-off-hand-superior-intellect"
+      }
+    },
+    "Destruction": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Spell Power",
+        "recipeId": "ench-necklace-spell-power"
+      },
+      "Back": {
+        "name": "Greater Resistance",
+        "recipeId": "ench-cloak-greater-resistance"
+      },
+      "Chest": {
+        "name": "Greater Stats",
+        "recipeId": "ench-chest-greater-stats"
+      },
+      "Wrist": {
+        "name": "Greater Spellpower",
+        "recipeId": "ench-bracer-greater-spellpower"
+      },
+      "Hands": {
+        "name": "Shadow Power",
+        "recipeId": "ench-gloves-shadow-power"
+      },
+      "Feet": {
+        "name": "Greater Stamina",
+        "recipeId": "ench-boots-greater-stamina"
+      },
+      "Main Hand": {
+        "name": "Spell Power",
+        "recipeId": "ench-weapon-spell-power"
+      },
+      "Off-Hand Item": {
+        "name": "Superior Intellect",
+        "recipeId": "ench-off-hand-superior-intellect"
+      }
+    }
+  },
+  "Druid": {
+    "Balance": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Spell Power",
+        "recipeId": "ench-necklace-spell-power"
+      },
+      "Back": {
+        "name": "Greater Resistance",
+        "recipeId": "ench-cloak-greater-resistance"
+      },
+      "Chest": {
+        "name": "Greater Stats",
+        "recipeId": "ench-chest-greater-stats"
+      },
+      "Wrist": {
+        "name": "Greater Spellpower",
+        "recipeId": "ench-bracer-greater-spellpower"
+      },
+      "Hands": {
+        "name": "Natural Power",
+        "recipeId": "ench-gloves-natural-power"
+      },
+      "Feet": {
+        "name": "Greater Stamina",
+        "recipeId": "ench-boots-greater-stamina"
+      },
+      "Main Hand": {
+        "name": "Spell Power",
+        "recipeId": "ench-weapon-spell-power"
+      },
+      "Off-Hand Item": {
+        "name": "Superior Intellect",
+        "recipeId": "ench-off-hand-superior-intellect"
+      }
+    },
+    "Feral": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Agility",
+        "recipeId": "ench-necklace-agility"
+      },
+      "Back": {
+        "name": "Agility",
+        "recipeId": "ench-cloak-agility"
+      },
+      "Chest": {
+        "name": "Greater Stats",
+        "recipeId": "ench-chest-greater-stats"
+      },
+      "Wrist": {
+        "name": "Superior Agility",
+        "recipeId": "ench-bracer-superior-agility"
+      },
+      "Hands": {
+        "name": "Superior Agility",
+        "recipeId": "ench-gloves-superior-agility"
+      },
+      "Feet": {
+        "name": "Greater Agility",
+        "recipeId": "ench-boots-greater-agility"
+      },
+      "Two-Hand": {
+        "name": "Agility (2H)",
+        "recipeId": "ench-two-hand-agility-2h"
+      }
+    },
+    "Restoration": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Healing Power",
+        "recipeId": "ench-necklace-healing-power"
+      },
+      "Back": {
+        "name": "Superior Defense",
+        "recipeId": "ench-cloak-superior-defense"
+      },
+      "Chest": {
+        "name": "Major Intellect",
+        "recipeId": "ench-chest-major-intellect"
+      },
+      "Wrist": {
+        "name": "Healing Power",
+        "recipeId": "ench-bracer-healing-power"
+      },
+      "Hands": {
+        "name": "Healing Power",
+        "recipeId": "ench-gloves-healing-power"
+      },
+      "Feet": {
+        "name": "Greater Stamina",
+        "recipeId": "ench-boots-greater-stamina"
+      },
+      "Main Hand": {
+        "name": "Healing Power",
+        "recipeId": "ench-weapon-healing-power"
+      },
+      "Off-Hand Item": {
+        "name": "Excellent Spirit",
+        "recipeId": "ench-off-hand-excellent-spirit"
+      }
+    }
+  },
+  "Shaman": {
+    "_note": "Remove this class if Shamans are Horde-only on Forever.",
+    "Elemental": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Spell Power",
+        "recipeId": "ench-necklace-spell-power"
+      },
+      "Back": {
+        "name": "Greater Resistance",
+        "recipeId": "ench-cloak-greater-resistance"
+      },
+      "Chest": {
+        "name": "Greater Stats",
+        "recipeId": "ench-chest-greater-stats"
+      },
+      "Wrist": {
+        "name": "Greater Spellpower",
+        "recipeId": "ench-bracer-greater-spellpower"
+      },
+      "Hands": {
+        "name": "Natural Power",
+        "recipeId": "ench-gloves-natural-power"
+      },
+      "Feet": {
+        "name": "Greater Stamina",
+        "recipeId": "ench-boots-greater-stamina"
+      },
+      "Main Hand": {
+        "name": "Spell Power",
+        "recipeId": "ench-weapon-spell-power"
+      },
+      "Shield": {
+        "name": "Greater Stamina",
+        "recipeId": "ench-shield-greater-stamina"
+      }
+    },
+    "Enhancement": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Strength",
+        "recipeId": "ench-necklace-strength"
+      },
+      "Back": {
+        "name": "Agility",
+        "recipeId": "ench-cloak-agility"
+      },
+      "Chest": {
+        "name": "Greater Stats",
+        "recipeId": "ench-chest-greater-stats"
+      },
+      "Wrist": {
+        "name": "Superior Strength",
+        "recipeId": "ench-bracer-superior-strength"
+      },
+      "Hands": {
+        "name": "Superior Strength",
+        "recipeId": "ench-gloves-superior-strength"
+      },
+      "Feet": {
+        "name": "Greater Agility",
+        "recipeId": "ench-boots-greater-agility"
+      },
+      "Two-Hand": {
+        "name": "Crusader",
+        "recipeId": "ench-weapon-crusader"
+      }
+    },
+    "Restoration": {
+      "_unverified": true,
+      "Necklace": {
+        "name": "Healing Power",
+        "recipeId": "ench-necklace-healing-power"
+      },
+      "Back": {
+        "name": "Superior Defense",
+        "recipeId": "ench-cloak-superior-defense"
+      },
+      "Chest": {
+        "name": "Major Intellect",
+        "recipeId": "ench-chest-major-intellect"
+      },
+      "Wrist": {
+        "name": "Healing Power",
+        "recipeId": "ench-bracer-healing-power"
+      },
+      "Hands": {
+        "name": "Healing Power",
+        "recipeId": "ench-gloves-healing-power"
+      },
+      "Feet": {
+        "name": "Greater Stamina",
+        "recipeId": "ench-boots-greater-stamina"
+      },
+      "Main Hand": {
+        "name": "Healing Power",
+        "recipeId": "ench-weapon-healing-power"
+      },
+      "Shield": {
+        "name": "Greater Stamina",
+        "recipeId": "ench-shield-greater-stamina"
+      }
+    }
+  }
+}

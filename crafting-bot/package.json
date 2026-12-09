@@ -1,0 +1,26 @@
+{
+  "name": "navtok-crafting-bot",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc",
+    "check": "tsc && vitest run && node scripts/validate-data.mjs",
+    "validate-data": "node scripts/validate-data.mjs",
+    "register": "tsx scripts/register-commands.ts",
+    "db:migrate": "wrangler d1 migrations apply navtok-crafting --remote",
+    "db:migrate:local": "wrangler d1 migrations apply navtok-crafting --local"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.1"
+  },
+  "private": true,
+  "type": "module"
+}

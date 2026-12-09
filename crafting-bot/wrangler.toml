@@ -1,0 +1,22 @@
+name = "navtok-crafting"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+# Safety net: every 10 minutes, re-render the boards and edit any message whose
+# content changed (no Discord API calls at all when nothing changed).
+[triggers]
+crons = ["*/10 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "navtok-crafting"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[vars]
+# Discord role ID of the officer role allowed to run admin commands.
+# Server administrators (Manage Server permission) are always allowed.
+OFFICER_ROLE_ID = ""
+
+# Secrets (set with `npx wrangler secret put <NAME>`, never commit them):
+#   DISCORD_APPLICATION_ID, DISCORD_PUBLIC_KEY, DISCORD_BOT_TOKEN

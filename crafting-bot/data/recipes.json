@@ -1,0 +1,2036 @@
+{
+  "_notes": [
+    "Edit this file to change tracked recipes, then run `npm run validate-data` and `npm run deploy`.",
+    "Structure: profession -> {emoji, categories: {category: [recipe]}}. Recipe ids must be unique and never reused for something else (saved data points at them).",
+    "\"unverified\": true = not yet confirmed for WoW: Forever (name, mats or source may be wrong). Remove the flag once checked.",
+    "Max 25 recipes per category is NOT required: longer categories are split into several menus automatically."
+  ],
+  "Enchanting": {
+    "emoji": "✨",
+    "categories": {
+      "Weapon": [
+        {
+          "id": "ench-weapon-crusader",
+          "name": "Crusader",
+          "mats": [
+            {
+              "name": "Large Brilliant Shard",
+              "qty": 4
+            },
+            {
+              "name": "Righteous Orb",
+              "qty": 2
+            }
+          ],
+          "source": "Drop: Scarlet Judges/Spellbinders (W. Plaguelands)",
+          "unverified": true
+        },
+        {
+          "id": "ench-weapon-agility",
+          "name": "Agility",
+          "mats": [
+            {
+              "name": "Large Brilliant Shard",
+              "qty": 6
+            },
+            {
+              "name": "Greater Eternal Essence",
+              "qty": 6
+            },
+            {
+              "name": "Illusion Dust",
+              "qty": 4
+            },
+            {
+              "name": "Essence of Air",
+              "qty": 2
+            }
+          ],
+          "source": "Drop/vendor — source not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-weapon-strength",
+          "name": "Strength",
+          "mats": [
+            {
+              "name": "Large Brilliant Shard",
+              "qty": 6
+            },
+            {
+              "name": "Greater Eternal Essence",
+              "qty": 6
+            },
+            {
+              "name": "Illusion Dust",
+              "qty": 4
+            },
+            {
+              "name": "Essence of Earth",
+              "qty": 2
+            }
+          ],
+          "source": "Drop — source not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-weapon-superior-striking",
+          "name": "Superior Striking",
+          "mats": [
+            {
+              "name": "Large Brilliant Shard",
+              "qty": 2
+            },
+            {
+              "name": "Greater Eternal Essence",
+              "qty": 10
+            }
+          ],
+          "source": "Drop — source not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-weapon-mighty-intellect",
+          "name": "Mighty Intellect",
+          "mats": [
+            {
+              "name": "Large Brilliant Shard",
+              "qty": 15
+            },
+            {
+              "name": "Greater Eternal Essence",
+              "qty": 12
+            },
+            {
+              "name": "Essence of Water",
+              "qty": 2
+            }
+          ],
+          "source": "Drop: Ras Frostwhisper (Scholomance)",
+          "unverified": true
+        },
+        {
+          "id": "ench-weapon-mighty-spirit",
+          "name": "Mighty Spirit",
+          "mats": [
+            {
+              "name": "Large Brilliant Shard",
+              "qty": 10
+            },
+            {
+              "name": "Greater Eternal Essence",
+              "qty": 8
+            },
+            {
+              "name": "Illusion Dust",
+              "qty": 15
+            }
+          ],
+          "source": "Drop — source not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-weapon-spell-power",
+          "name": "Spell Power",
+          "mats": [
+            {
+              "name": "Large Brilliant Shard",
+              "qty": 4
+            },
+            {
+              "name": "Greater Eternal Essence",
+              "qty": 12
+            },
+            {
+              "name": "Essence of Fire",
+              "qty": 4
+            },
+            {
+              "name": "Essence of Water",
+              "qty": 4
+            },
+            {
+              "name": "Essence of Air",
+              "qty": 4
+            },
+            {
+              "name": "Golden Pearl",
+              "qty": 2
+            }
+          ],
+          "source": "Drop: Molten Core",
+          "unverified": true
+        },
+        {
+          "id": "ench-weapon-healing-power",
+          "name": "Healing Power",
+          "mats": [
+            {
+              "name": "Large Brilliant Shard",
+              "qty": 4
+            },
+            {
+              "name": "Greater Eternal Essence",
+              "qty": 8
+            },
+            {
+              "name": "Living Essence",
+              "qty": 6
+            },
+            {
+              "name": "Essence of Water",
+              "qty": 6
+            },
+            {
+              "name": "Righteous Orb",
+              "qty": 1
+            }
+          ],
+          "source": "Drop: Molten Core",
+          "unverified": true
+        },
+        {
+          "id": "ench-weapon-lifestealing",
+          "name": "Lifestealing",
+          "mats": [
+            {
+              "name": "Large Brilliant Shard",
+              "qty": 6
+            },
+            {
+              "name": "Essence of Undeath",
+              "qty": 6
+            },
+            {
+              "name": "Living Essence",
+              "qty": 6
+            }
+          ],
+          "source": "Drop — source not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-weapon-unholy-weapon",
+          "name": "Unholy Weapon",
+          "mats": [
+            {
+              "name": "Large Brilliant Shard",
+              "qty": 4
+            },
+            {
+              "name": "Essence of Undeath",
+              "qty": 4
+            }
+          ],
+          "source": "Drop — source not confirmed for Forever",
+          "unverified": true
+        }
+      ],
+      "Two-Hand": [
+        {
+          "id": "ench-two-hand-agility-2h",
+          "name": "Agility (2H)",
+          "mats": [
+            {
+              "name": "Large Brilliant Shard",
+              "qty": 10
+            },
+            {
+              "name": "Greater Eternal Essence",
+              "qty": 6
+            },
+            {
+              "name": "Illusion Dust",
+              "qty": 14
+            },
+            {
+              "name": "Essence of Air",
+              "qty": 4
+            }
+          ],
+          "source": "Drop/vendor — source not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-two-hand-superior-impact",
+          "name": "Superior Impact",
+          "mats": [],
+          "source": "Drop — not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-two-hand-major-intellect-2h",
+          "name": "Major Intellect (2H)",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        }
+      ],
+      "Chest": [
+        {
+          "id": "ench-chest-greater-stats",
+          "name": "Greater Stats",
+          "mats": [
+            {
+              "name": "Large Brilliant Shard",
+              "qty": 4
+            },
+            {
+              "name": "Illusion Dust",
+              "qty": 15
+            },
+            {
+              "name": "Greater Eternal Essence",
+              "qty": 10
+            }
+          ],
+          "source": "Drop/vendor — source not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-chest-major-intellect",
+          "name": "Major Intellect",
+          "mats": [],
+          "source": "Reported new in Forever — source unknown",
+          "unverified": true
+        },
+        {
+          "id": "ench-chest-major-stamina",
+          "name": "Major Stamina",
+          "mats": [],
+          "source": "Reported in Forever guides — source unknown",
+          "unverified": true
+        },
+        {
+          "id": "ench-chest-major-health",
+          "name": "Major Health",
+          "mats": [
+            {
+              "name": "Illusion Dust",
+              "qty": 6
+            },
+            {
+              "name": "Small Brilliant Shard",
+              "qty": 1
+            }
+          ],
+          "source": "Trainer/drop — not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-chest-major-mana",
+          "name": "Major Mana",
+          "mats": [
+            {
+              "name": "Greater Eternal Essence",
+              "qty": 3
+            },
+            {
+              "name": "Small Brilliant Shard",
+              "qty": 1
+            }
+          ],
+          "source": "Trainer/drop — not confirmed for Forever",
+          "unverified": true
+        }
+      ],
+      "Cloak": [
+        {
+          "id": "ench-cloak-superior-defense",
+          "name": "Superior Defense",
+          "mats": [
+            {
+              "name": "Illusion Dust",
+              "qty": 8
+            }
+          ],
+          "source": "Drop/vendor — source not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-cloak-agility",
+          "name": "Agility",
+          "mats": [],
+          "source": "Forever guides list 'Agility' on cloak — exact name/source unknown",
+          "unverified": true
+        },
+        {
+          "id": "ench-cloak-greater-resistance",
+          "name": "Greater Resistance",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-cloak-greater-fire-resistance",
+          "name": "Greater Fire Resistance",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-cloak-greater-nature-resistance",
+          "name": "Greater Nature Resistance",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-cloak-dodge",
+          "name": "Dodge",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-cloak-subtlety",
+          "name": "Subtlety",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        }
+      ],
+      "Bracer": [
+        {
+          "id": "ench-bracer-superior-strength",
+          "name": "Superior Strength",
+          "mats": [
+            {
+              "name": "Illusion Dust",
+              "qty": 6
+            },
+            {
+              "name": "Greater Eternal Essence",
+              "qty": 6
+            }
+          ],
+          "source": "Drop — source not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-bracer-superior-stamina",
+          "name": "Superior Stamina",
+          "mats": [
+            {
+              "name": "Illusion Dust",
+              "qty": 15
+            }
+          ],
+          "source": "Drop — source not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-bracer-superior-agility",
+          "name": "Superior Agility",
+          "mats": [],
+          "source": "New in Forever — source unknown",
+          "unverified": true
+        },
+        {
+          "id": "ench-bracer-superior-intellect",
+          "name": "Superior Intellect",
+          "mats": [],
+          "source": "New in Forever — source unknown",
+          "unverified": true
+        },
+        {
+          "id": "ench-bracer-greater-spellpower",
+          "name": "Greater Spellpower",
+          "mats": [],
+          "source": "New in Forever — source unknown",
+          "unverified": true
+        },
+        {
+          "id": "ench-bracer-superior-deflection",
+          "name": "Superior Deflection",
+          "mats": [],
+          "source": "New in Forever — source unknown",
+          "unverified": true
+        },
+        {
+          "id": "ench-bracer-healing-power",
+          "name": "Healing Power",
+          "mats": [
+            {
+              "name": "Large Brilliant Shard",
+              "qty": 2
+            },
+            {
+              "name": "Illusion Dust",
+              "qty": 20
+            },
+            {
+              "name": "Greater Eternal Essence",
+              "qty": 4
+            },
+            {
+              "name": "Living Essence",
+              "qty": 6
+            }
+          ],
+          "source": "Drop — source not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-bracer-mana-regeneration",
+          "name": "Mana Regeneration",
+          "mats": [
+            {
+              "name": "Illusion Dust",
+              "qty": 16
+            },
+            {
+              "name": "Greater Eternal Essence",
+              "qty": 4
+            },
+            {
+              "name": "Essence of Water",
+              "qty": 2
+            }
+          ],
+          "source": "Argent Dawn — Revered",
+          "unverified": true
+        },
+        {
+          "id": "ench-bracer-greater-intellect",
+          "name": "Greater Intellect",
+          "mats": [],
+          "source": "Drop — not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-bracer-greater-agility",
+          "name": "Greater Agility",
+          "mats": [],
+          "source": "New in Forever — source unknown",
+          "unverified": true
+        }
+      ],
+      "Gloves": [
+        {
+          "id": "ench-gloves-superior-agility",
+          "name": "Superior Agility",
+          "mats": [],
+          "source": "Raid/reputation — source not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-gloves-superior-strength",
+          "name": "Superior Strength",
+          "mats": [],
+          "source": "New in Forever — source unknown",
+          "unverified": true
+        },
+        {
+          "id": "ench-gloves-greater-agility",
+          "name": "Greater Agility",
+          "mats": [],
+          "source": "Drop — not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-gloves-greater-strength",
+          "name": "Greater Strength",
+          "mats": [],
+          "source": "Drop — not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-gloves-healing-power",
+          "name": "Healing Power",
+          "mats": [],
+          "source": "Raid/reputation — not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-gloves-fire-power",
+          "name": "Fire Power",
+          "mats": [],
+          "source": "Raid/reputation — not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-gloves-frost-power",
+          "name": "Frost Power",
+          "mats": [],
+          "source": "Raid/reputation — not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-gloves-shadow-power",
+          "name": "Shadow Power",
+          "mats": [],
+          "source": "Raid/reputation — not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-gloves-arcane-power",
+          "name": "Arcane Power",
+          "mats": [],
+          "source": "New in Forever — source unknown",
+          "unverified": true
+        },
+        {
+          "id": "ench-gloves-holy-power",
+          "name": "Holy Power",
+          "mats": [],
+          "source": "New in Forever — source unknown",
+          "unverified": true
+        },
+        {
+          "id": "ench-gloves-natural-power",
+          "name": "Natural Power",
+          "mats": [],
+          "source": "New in Forever — source unknown",
+          "unverified": true
+        },
+        {
+          "id": "ench-gloves-threat",
+          "name": "Threat",
+          "mats": [],
+          "source": "Raid/reputation — not confirmed for Forever",
+          "unverified": true
+        }
+      ],
+      "Boots": [
+        {
+          "id": "ench-boots-greater-agility",
+          "name": "Greater Agility",
+          "mats": [],
+          "source": "Drop — not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-boots-greater-stamina",
+          "name": "Greater Stamina",
+          "mats": [
+            {
+              "name": "Dream Dust",
+              "qty": 10
+            }
+          ],
+          "source": "Drop — not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-boots-spirit",
+          "name": "Spirit",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-boots-minor-speed",
+          "name": "Minor Speed",
+          "mats": [
+            {
+              "name": "Small Radiant Shard",
+              "qty": 1
+            },
+            {
+              "name": "Aquamarine",
+              "qty": 1
+            },
+            {
+              "name": "Lesser Mystic Essence",
+              "qty": 1
+            }
+          ],
+          "source": "Drop — not confirmed for Forever",
+          "unverified": true
+        }
+      ],
+      "Shield": [
+        {
+          "id": "ench-shield-greater-stamina",
+          "name": "Greater Stamina",
+          "mats": [
+            {
+              "name": "Dream Dust",
+              "qty": 10
+            }
+          ],
+          "source": "Drop — not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-shield-superior-spirit",
+          "name": "Superior Spirit",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        }
+      ],
+      "Necklace": [
+        {
+          "id": "ench-necklace-strength",
+          "name": "Strength",
+          "mats": [],
+          "source": "Merchant's Favor vendor (Alynsia, Redridge) — new in Forever, 120 favor, skill 210",
+          "unverified": true,
+          "note": "+5 stat per guides; mats not confirmed"
+        },
+        {
+          "id": "ench-necklace-agility",
+          "name": "Agility",
+          "mats": [],
+          "source": "Merchant's Favor vendor (Alynsia, Redridge) — new in Forever, 120 favor, skill 210",
+          "unverified": true,
+          "note": "+5 stat per guides; mats not confirmed"
+        },
+        {
+          "id": "ench-necklace-spell-power",
+          "name": "Spell Power",
+          "mats": [],
+          "source": "Merchant's Favor vendor (Alynsia, Redridge) — new in Forever, 120 favor, skill 210",
+          "unverified": true,
+          "note": "+5 stat per guides; mats not confirmed"
+        },
+        {
+          "id": "ench-necklace-healing-power",
+          "name": "Healing Power",
+          "mats": [],
+          "source": "Merchant's Favor vendor (Alynsia, Redridge) — new in Forever, 120 favor, skill 210",
+          "unverified": true,
+          "note": "+5 stat per guides; mats not confirmed"
+        },
+        {
+          "id": "ench-necklace-deflection",
+          "name": "Deflection",
+          "mats": [],
+          "source": "Merchant's Favor vendor (Alynsia, Redridge) — new in Forever, 120 favor, skill 210",
+          "unverified": true,
+          "note": "+5 stat per guides; mats not confirmed"
+        }
+      ],
+      "Off-Hand": [
+        {
+          "id": "ench-off-hand-wisdom",
+          "name": "Wisdom",
+          "mats": [],
+          "source": "Merchant's Favor vendor (Alynsia, Redridge), 240 favor — new in Forever",
+          "unverified": true
+        },
+        {
+          "id": "ench-off-hand-superior-intellect",
+          "name": "Superior Intellect",
+          "mats": [],
+          "source": "New in Forever — source unknown",
+          "unverified": true
+        },
+        {
+          "id": "ench-off-hand-excellent-spirit",
+          "name": "Excellent Spirit",
+          "mats": [],
+          "source": "New in Forever — source unknown",
+          "unverified": true
+        }
+      ]
+    }
+  },
+  "Alchemy": {
+    "emoji": "⚗️",
+    "categories": {
+      "Flasks": [
+        {
+          "id": "alch-flask-of-the-titans",
+          "name": "Flask of the Titans",
+          "mats": [
+            {
+              "name": "Gromsblood",
+              "qty": 30
+            },
+            {
+              "name": "Stonescale Oil",
+              "qty": 10
+            },
+            {
+              "name": "Black Lotus",
+              "qty": 1
+            },
+            {
+              "name": "Crystal Vial",
+              "qty": 1
+            }
+          ],
+          "source": "Drop: Blackrock Spire (UBRS)",
+          "unverified": true
+        },
+        {
+          "id": "alch-flask-of-distilled-wisdom",
+          "name": "Flask of Distilled Wisdom",
+          "mats": [
+            {
+              "name": "Dreamfoil",
+              "qty": 30
+            },
+            {
+              "name": "Icecap",
+              "qty": 10
+            },
+            {
+              "name": "Black Lotus",
+              "qty": 1
+            },
+            {
+              "name": "Crystal Vial",
+              "qty": 1
+            }
+          ],
+          "source": "Drop: Blackrock Spire (UBRS)",
+          "unverified": true
+        },
+        {
+          "id": "alch-flask-of-supreme-power",
+          "name": "Flask of Supreme Power",
+          "mats": [
+            {
+              "name": "Dreamfoil",
+              "qty": 30
+            },
+            {
+              "name": "Mountain Silversage",
+              "qty": 10
+            },
+            {
+              "name": "Black Lotus",
+              "qty": 1
+            },
+            {
+              "name": "Crystal Vial",
+              "qty": 1
+            }
+          ],
+          "source": "Drop: Blackrock Spire (UBRS)",
+          "unverified": true
+        },
+        {
+          "id": "alch-flask-of-chromatic-resistance",
+          "name": "Flask of Chromatic Resistance",
+          "mats": [
+            {
+              "name": "Icecap",
+              "qty": 30
+            },
+            {
+              "name": "Mountain Silversage",
+              "qty": 10
+            },
+            {
+              "name": "Black Lotus",
+              "qty": 1
+            },
+            {
+              "name": "Crystal Vial",
+              "qty": 1
+            }
+          ],
+          "source": "Drop: Blackrock Spire (UBRS)",
+          "unverified": true
+        }
+      ],
+      "Elixirs": [
+        {
+          "id": "alch-elixir-of-the-mongoose",
+          "name": "Elixir of the Mongoose",
+          "mats": [],
+          "source": "Drop/vendor — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "alch-elixir-of-greater-firepower",
+          "name": "Elixir of Greater Firepower",
+          "mats": [],
+          "source": "Drop: Blackrock Depths — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "alch-greater-arcane-elixir",
+          "name": "Greater Arcane Elixir",
+          "mats": [],
+          "source": "Drop/vendor — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "alch-elixir-of-shadow-power",
+          "name": "Elixir of Shadow Power",
+          "mats": [],
+          "source": "Drop/vendor — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "alch-elixir-of-superior-defense",
+          "name": "Elixir of Superior Defense",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "alch-elixir-of-brute-force",
+          "name": "Elixir of Brute Force",
+          "mats": [],
+          "source": "Drop/vendor — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "alch-elixir-of-demonslaying",
+          "name": "Elixir of Demonslaying",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "alch-major-troll-s-blood-potion",
+          "name": "Major Troll's Blood Potion",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        }
+      ],
+      "Potions": [
+        {
+          "id": "alch-major-healing-potion",
+          "name": "Major Healing Potion",
+          "mats": [],
+          "source": "Drop — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "alch-major-mana-potion",
+          "name": "Major Mana Potion",
+          "mats": [],
+          "source": "Drop — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "alch-major-rejuvenation-potion",
+          "name": "Major Rejuvenation Potion",
+          "mats": [],
+          "source": "Drop: Molten Core — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "alch-mighty-rage-potion",
+          "name": "Mighty Rage Potion",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "alch-greater-stoneshield-potion",
+          "name": "Greater Stoneshield Potion",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "alch-limited-invulnerability-potion",
+          "name": "Limited Invulnerability Potion",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "alch-living-action-potion",
+          "name": "Living Action Potion",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "alch-free-action-potion",
+          "name": "Free Action Potion",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        }
+      ],
+      "Protection potions": [
+        {
+          "id": "alch-greater-fire-protection-potion",
+          "name": "Greater Fire Protection Potion",
+          "mats": [
+            {
+              "name": "Elemental Fire",
+              "qty": 1
+            },
+            {
+              "name": "Dreamfoil",
+              "qty": 1
+            },
+            {
+              "name": "Crystal Vial",
+              "qty": 1
+            }
+          ],
+          "source": "Drop: Blackrock Spire — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "alch-greater-nature-protection-potion",
+          "name": "Greater Nature Protection Potion",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "alch-greater-shadow-protection-potion",
+          "name": "Greater Shadow Protection Potion",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "alch-greater-frost-protection-potion",
+          "name": "Greater Frost Protection Potion",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "alch-greater-arcane-protection-potion",
+          "name": "Greater Arcane Protection Potion",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        }
+      ],
+      "Transmutes": [
+        {
+          "id": "alch-transmute-arcanite",
+          "name": "Transmute: Arcanite",
+          "mats": [
+            {
+              "name": "Thorium Bar",
+              "qty": 1
+            },
+            {
+              "name": "Arcane Crystal",
+              "qty": 1
+            }
+          ],
+          "source": "Drop/vendor — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "alch-transmute-elemental-fire",
+          "name": "Transmute: Elemental Fire",
+          "mats": [],
+          "source": "Thorium Brotherhood — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "alch-philosopher-s-stone",
+          "name": "Philosopher's Stone",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        }
+      ]
+    }
+  },
+  "Blacksmithing": {
+    "emoji": "⚒️",
+    "categories": {
+      "Weapons": [
+        {
+          "id": "bs-arcanite-reaper",
+          "name": "Arcanite Reaper",
+          "mats": [],
+          "source": "Drop/vendor — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-dark-iron-reaver",
+          "name": "Dark Iron Reaver",
+          "mats": [],
+          "source": "Thorium Brotherhood — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-dark-iron-destroyer",
+          "name": "Dark Iron Destroyer",
+          "mats": [],
+          "source": "Thorium Brotherhood — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-sulfuron-hammer",
+          "name": "Sulfuron Hammer",
+          "mats": [],
+          "source": "Thorium Brotherhood — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-blackguard",
+          "name": "Blackguard",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-persuader",
+          "name": "Persuader",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-annihilator",
+          "name": "Annihilator",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-heartseeker",
+          "name": "Heartseeker",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-masterwork-stormhammer",
+          "name": "Masterwork Stormhammer",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        }
+      ],
+      "Plate armor": [
+        {
+          "id": "bs-lionheart-helm",
+          "name": "Lionheart Helm",
+          "mats": [],
+          "source": "Drop — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-titanic-leggings",
+          "name": "Titanic Leggings",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-enchanted-thorium-breastplate",
+          "name": "Enchanted Thorium Breastplate",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-fiery-plate-gauntlets",
+          "name": "Fiery Plate Gauntlets",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-dark-iron-plate",
+          "name": "Dark Iron Plate",
+          "mats": [],
+          "source": "Thorium Brotherhood — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-darkrune-breastplate",
+          "name": "Darkrune Breastplate",
+          "mats": [],
+          "source": "Argent Dawn — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-darkrune-gauntlets",
+          "name": "Darkrune Gauntlets",
+          "mats": [],
+          "source": "Argent Dawn — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-darkrune-helm",
+          "name": "Darkrune Helm",
+          "mats": [],
+          "source": "Argent Dawn — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-bloodsoul-breastplate",
+          "name": "Bloodsoul Breastplate",
+          "mats": [],
+          "source": "Zul'Gurub — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-darksoul-breastplate",
+          "name": "Darksoul Breastplate",
+          "mats": [],
+          "source": "Zul'Gurub — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-ironvine-breastplate",
+          "name": "Ironvine Breastplate",
+          "mats": [],
+          "source": "Cenarion Circle — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-invulnerable-mail",
+          "name": "Invulnerable Mail",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        }
+      ],
+      "Mail & misc": [
+        {
+          "id": "bs-fiery-chain-girdle",
+          "name": "Fiery Chain Girdle",
+          "mats": [],
+          "source": "Thorium Brotherhood — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-fiery-chain-shoulders",
+          "name": "Fiery Chain Shoulders",
+          "mats": [],
+          "source": "Thorium Brotherhood — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-black-grasp-of-the-destroyer",
+          "name": "Black Grasp of the Destroyer",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "bs-elemental-sharpening-stone",
+          "name": "Elemental Sharpening Stone",
+          "mats": [
+            {
+              "name": "Elemental Earth",
+              "qty": 2
+            },
+            {
+              "name": "Dense Stone",
+              "qty": 3
+            }
+          ],
+          "source": "Drop — Not confirmed for Forever",
+          "unverified": true
+        }
+      ]
+    }
+  },
+  "Engineering": {
+    "emoji": "🔧",
+    "categories": {
+      "Explosives": [
+        {
+          "id": "eng-goblin-sapper-charge",
+          "name": "Goblin Sapper Charge",
+          "mats": [
+            {
+              "name": "Mageweave Cloth",
+              "qty": 1
+            },
+            {
+              "name": "Solid Blasting Powder",
+              "qty": 3
+            },
+            {
+              "name": "Unstable Trigger",
+              "qty": 1
+            }
+          ],
+          "source": "Goblin engineering trainer — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "eng-thorium-grenade",
+          "name": "Thorium Grenade",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "eng-dense-dynamite",
+          "name": "Dense Dynamite",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "eng-hi-explosive-bomb",
+          "name": "Hi-Explosive Bomb",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "eng-powerful-seaforium-charge",
+          "name": "Powerful Seaforium Charge",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        }
+      ],
+      "Gadgets": [
+        {
+          "id": "eng-arcanite-dragonling",
+          "name": "Arcanite Dragonling",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "eng-gnomish-battle-chicken",
+          "name": "Gnomish Battle Chicken",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "eng-masterwork-target-dummy",
+          "name": "Masterwork Target Dummy",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "eng-major-recombobulator",
+          "name": "Major Recombobulator",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "eng-goblin-jumper-cables-xl",
+          "name": "Goblin Jumper Cables XL",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "eng-field-repair-bot-74a",
+          "name": "Field Repair Bot 74A",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "eng-gnomish-mind-control-cap",
+          "name": "Gnomish Mind Control Cap",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "eng-goblin-rocket-helmet",
+          "name": "Goblin Rocket Helmet",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "eng-gnomish-death-ray",
+          "name": "Gnomish Death Ray",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        }
+      ],
+      "Gear": [
+        {
+          "id": "eng-hyper-radiant-flame-reflector",
+          "name": "Hyper-Radiant Flame Reflector",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "eng-ultra-flash-shadow-reflector",
+          "name": "Ultra-Flash Shadow Reflector",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "eng-gyrofreeze-ice-reflector",
+          "name": "Gyrofreeze Ice Reflector",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "eng-force-reactive-disk",
+          "name": "Force Reactive Disk",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "eng-core-marksman-rifle",
+          "name": "Core Marksman Rifle",
+          "mats": [],
+          "source": "Thorium Brotherhood — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "eng-dark-iron-rifle",
+          "name": "Dark Iron Rifle",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "eng-biznicks-247x128-accurascope",
+          "name": "Biznicks 247x128 Accurascope",
+          "mats": [],
+          "source": "Zul'Gurub — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "eng-sniper-scope",
+          "name": "Sniper Scope",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        }
+      ]
+    }
+  },
+  "Leatherworking": {
+    "emoji": "🧵",
+    "categories": {
+      "Leather (agility)": [
+        {
+          "id": "lw-devilsaur-gauntlets",
+          "name": "Devilsaur Gauntlets",
+          "mats": [],
+          "source": "World drop — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-devilsaur-leggings",
+          "name": "Devilsaur Leggings",
+          "mats": [],
+          "source": "World drop — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-ironfeather-breastplate",
+          "name": "Ironfeather Breastplate",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-ironfeather-shoulders",
+          "name": "Ironfeather Shoulders",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-stormshroud-armor",
+          "name": "Stormshroud Armor",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-stormshroud-pants",
+          "name": "Stormshroud Pants",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-stormshroud-shoulders",
+          "name": "Stormshroud Shoulders",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-stormshroud-gloves",
+          "name": "Stormshroud Gloves",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-primal-batskin-jerkin",
+          "name": "Primal Batskin Jerkin",
+          "mats": [],
+          "source": "Zul'Gurub — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-primal-batskin-gloves",
+          "name": "Primal Batskin Gloves",
+          "mats": [],
+          "source": "Zul'Gurub — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-primal-batskin-bracers",
+          "name": "Primal Batskin Bracers",
+          "mats": [],
+          "source": "Zul'Gurub — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-blood-tiger-breastplate",
+          "name": "Blood Tiger Breastplate",
+          "mats": [],
+          "source": "Zul'Gurub — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-blood-tiger-shoulders",
+          "name": "Blood Tiger Shoulders",
+          "mats": [],
+          "source": "Zul'Gurub — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-timbermaw-brawlers",
+          "name": "Timbermaw Brawlers",
+          "mats": [],
+          "source": "Timbermaw Hold — Not confirmed for Forever",
+          "unverified": true
+        }
+      ],
+      "Leather (caster/healer)": [
+        {
+          "id": "lw-hide-of-the-wild",
+          "name": "Hide of the Wild",
+          "mats": [],
+          "source": "Molten Core — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-bramblewood-helm",
+          "name": "Bramblewood Helm",
+          "mats": [],
+          "source": "Cenarion Circle — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-bramblewood-belt",
+          "name": "Bramblewood Belt",
+          "mats": [],
+          "source": "Cenarion Circle — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-bramblewood-boots",
+          "name": "Bramblewood Boots",
+          "mats": [],
+          "source": "Cenarion Circle — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-mantle-of-the-timbermaw",
+          "name": "Mantle of the Timbermaw",
+          "mats": [],
+          "source": "Timbermaw Hold — Not confirmed for Forever",
+          "unverified": true
+        }
+      ],
+      "Mail": [
+        {
+          "id": "lw-volcanic-breastplate",
+          "name": "Volcanic Breastplate",
+          "mats": [],
+          "source": "Thorium Brotherhood — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-volcanic-leggings",
+          "name": "Volcanic Leggings",
+          "mats": [],
+          "source": "Thorium Brotherhood — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-volcanic-shoulders",
+          "name": "Volcanic Shoulders",
+          "mats": [],
+          "source": "Thorium Brotherhood — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-black-dragonscale-breastplate",
+          "name": "Black Dragonscale Breastplate",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-black-dragonscale-leggings",
+          "name": "Black Dragonscale Leggings",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-black-dragonscale-shoulders",
+          "name": "Black Dragonscale Shoulders",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-black-dragonscale-boots",
+          "name": "Black Dragonscale Boots",
+          "mats": [],
+          "source": "Thorium Brotherhood — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-green-dragonscale-breastplate",
+          "name": "Green Dragonscale Breastplate",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        }
+      ],
+      "Cloaks & misc": [
+        {
+          "id": "lw-shifting-cloak",
+          "name": "Shifting Cloak",
+          "mats": [],
+          "source": "Molten Core — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-onyxia-scale-cloak",
+          "name": "Onyxia Scale Cloak",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-corehound-boots",
+          "name": "Corehound Boots",
+          "mats": [],
+          "source": "Thorium Brotherhood — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-molten-helm",
+          "name": "Molten Helm",
+          "mats": [],
+          "source": "Thorium Brotherhood — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "lw-core-armor-kit",
+          "name": "Core Armor Kit",
+          "mats": [],
+          "source": "Thorium Brotherhood — Not confirmed for Forever",
+          "unverified": true
+        }
+      ]
+    }
+  },
+  "Tailoring": {
+    "emoji": "🪡",
+    "categories": {
+      "Robes & armor": [
+        {
+          "id": "tail-robe-of-the-archmage",
+          "name": "Robe of the Archmage",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-robe-of-the-void",
+          "name": "Robe of the Void",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-truefaith-vestments",
+          "name": "Truefaith Vestments",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-belt-of-the-archmage",
+          "name": "Belt of the Archmage",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-felcloth-gloves",
+          "name": "Felcloth Gloves",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-inferno-gloves",
+          "name": "Inferno Gloves",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-wizardweave-robe",
+          "name": "Wizardweave Robe",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-wizardweave-leggings",
+          "name": "Wizardweave Leggings",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-wizardweave-turban",
+          "name": "Wizardweave Turban",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-mooncloth-robe",
+          "name": "Mooncloth Robe",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-mooncloth-circlet",
+          "name": "Mooncloth Circlet",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-mooncloth-leggings",
+          "name": "Mooncloth Leggings",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-mooncloth-vest",
+          "name": "Mooncloth Vest",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-mooncloth-boots",
+          "name": "Mooncloth Boots",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        }
+      ],
+      "Raid & reputation": [
+        {
+          "id": "tail-flarecore-robe",
+          "name": "Flarecore Robe",
+          "mats": [],
+          "source": "Thorium Brotherhood — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-flarecore-gloves",
+          "name": "Flarecore Gloves",
+          "mats": [],
+          "source": "Thorium Brotherhood — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-flarecore-leggings",
+          "name": "Flarecore Leggings",
+          "mats": [],
+          "source": "Thorium Brotherhood — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-flarecore-mantle",
+          "name": "Flarecore Mantle",
+          "mats": [],
+          "source": "Thorium Brotherhood — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-flarecore-wraps",
+          "name": "Flarecore Wraps",
+          "mats": [],
+          "source": "Thorium Brotherhood — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-cloak-of-fire",
+          "name": "Cloak of Fire",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-bloodvine-vest",
+          "name": "Bloodvine Vest",
+          "mats": [],
+          "source": "Zul'Gurub — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-bloodvine-leggings",
+          "name": "Bloodvine Leggings",
+          "mats": [],
+          "source": "Zul'Gurub — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-bloodvine-boots",
+          "name": "Bloodvine Boots",
+          "mats": [],
+          "source": "Zul'Gurub — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-sylvan-vest",
+          "name": "Sylvan Vest",
+          "mats": [],
+          "source": "Cenarion Circle — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-sylvan-crown",
+          "name": "Sylvan Crown",
+          "mats": [],
+          "source": "Cenarion Circle — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-sylvan-shoulders",
+          "name": "Sylvan Shoulders",
+          "mats": [],
+          "source": "Cenarion Circle — Not confirmed for Forever",
+          "unverified": true
+        }
+      ],
+      "Bags": [
+        {
+          "id": "tail-bottomless-bag",
+          "name": "Bottomless Bag",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "tail-core-felcloth-bag",
+          "name": "Core Felcloth Bag",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        }
+      ]
+    }
+  },
+  "Cooking": {
+    "emoji": "🍖",
+    "categories": {
+      "Buff food": [
+        {
+          "id": "cook-grilled-squid",
+          "name": "Grilled Squid",
+          "mats": [
+            {
+              "name": "Winter Squid",
+              "qty": 1
+            },
+            {
+              "name": "Soothing Spices",
+              "qty": 1
+            }
+          ],
+          "source": "Drop/vendor — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "cook-nightfin-soup",
+          "name": "Nightfin Soup",
+          "mats": [
+            {
+              "name": "Raw Nightfin Snapper",
+              "qty": 1
+            },
+            {
+              "name": "Refreshing Spring Water",
+              "qty": 1
+            }
+          ],
+          "source": "Drop/vendor — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "cook-monster-omelet",
+          "name": "Monster Omelet",
+          "mats": [
+            {
+              "name": "Giant Egg",
+              "qty": 1
+            },
+            {
+              "name": "Soothing Spices",
+              "qty": 2
+            }
+          ],
+          "source": "Vendor — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "cook-runn-tum-tuber-surprise",
+          "name": "Runn Tum Tuber Surprise",
+          "mats": [
+            {
+              "name": "Runn Tum Tuber",
+              "qty": 1
+            },
+            {
+              "name": "Soothing Spices",
+              "qty": 1
+            }
+          ],
+          "source": "Drop: Dire Maul — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "cook-smoked-desert-dumplings",
+          "name": "Smoked Desert Dumplings",
+          "mats": [
+            {
+              "name": "Sandworm Meat",
+              "qty": 1
+            },
+            {
+              "name": "Soothing Spices",
+              "qty": 1
+            }
+          ],
+          "source": "Quest: Silithus — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "cook-dragonbreath-chili",
+          "name": "Dragonbreath Chili",
+          "mats": [
+            {
+              "name": "Mystery Meat",
+              "qty": 1
+            },
+            {
+              "name": "Small Flame Sac",
+              "qty": 1
+            },
+            {
+              "name": "Hot Spices",
+              "qty": 1
+            }
+          ],
+          "source": "Vendor — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "cook-tender-wolf-steak",
+          "name": "Tender Wolf Steak",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "cook-juicy-bear-burger",
+          "name": "Juicy Bear Burger",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "cook-mightfish-steak",
+          "name": "Mightfish Steak",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "cook-poached-sunscale-salmon",
+          "name": "Poached Sunscale Salmon",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "cook-baked-salmon",
+          "name": "Baked Salmon",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "cook-spiced-chili-crab",
+          "name": "Spiced Chili Crab",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "cook-lobster-stew",
+          "name": "Lobster Stew",
+          "mats": [],
+          "source": "Not confirmed for Forever",
+          "unverified": true
+        }
+      ]
+    }
+  },
+  "First Aid": {
+    "emoji": "🩹",
+    "categories": {
+      "Bandages & antidotes": [
+        {
+          "id": "fa-heavy-runecloth-bandage",
+          "name": "Heavy Runecloth Bandage",
+          "mats": [
+            {
+              "name": "Runecloth",
+              "qty": 2
+            }
+          ],
+          "source": "Trainer manual — Not confirmed for Forever",
+          "unverified": true
+        },
+        {
+          "id": "fa-powerful-anti-venom",
+          "name": "Powerful Anti-Venom",
+          "mats": [
+            {
+              "name": "Huge Venom Sac",
+              "qty": 1
+            }
+          ],
+          "source": "Argent Dawn — Friendly",
+          "unverified": true
+        }
+      ]
+    }
+  }
+}
