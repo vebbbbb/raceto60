@@ -28,6 +28,7 @@ KNOWN_DING_ORDER = ["Ma Moon", "Bronda Brightshield", "Jopindo Moonblade", "Veb 
 ALMOST_THERE_HOURS = 15   # "Almost there" if fewer estimated hours left than this
 SLACKER_HOURS = 12        # only call someone out if offline longer than this
 STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "raidpush_state.json")
+MEDAL_OVERRIDE = {"Arve Benito": "💀"}  # custom emoji instead of the ding-order number
 MEDALS = ["🥇", "🥈", "🥉", "4️⃣", "5️⃣", "6️⃣", "7️⃣", "8️⃣", "9️⃣", "🔟"]
 
 
@@ -87,7 +88,8 @@ def build_message(state, today, chars, now_ts):
 
     if ready:
         lines += ["**✅ Raid-ready**",
-                  " · ".join(f"{MEDALS[i] if i < len(MEDALS) else '•'} {n}" for i, n in enumerate(ready)), ""]
+                  " · ".join(f"{MEDAL_OVERRIDE.get(n) or (MEDALS[i] if i < len(MEDALS) else '•')} {n}"
+                             for i, n in enumerate(ready)), ""]
 
     def row(n):
         c = chars[n]
