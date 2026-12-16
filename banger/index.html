@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banger of the day</title>
+<meta name="description" content="A shared daily song rating board for a team: someone adds today's song, everyone rates it from 1 to 10 with an optional comment, and the page shows the average, the score spread and a hall of fame of past bangers. Neo-brutalist look with thick black outlines, hard shadows and loud flat colours, mixed with 3D tilting cards and a spinning vinyl record. Like a music poll, song of the day or listening club scoreboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffe94d,#17140a);--ink:light-dark(#0d0d0d,#f6f1de);--card:light-dark(#fffdf5,#24201a);
+--line:light-dark(#0d0d0d,#f6f1de);--hot:#ff4d2e;--blue:#3d6bff;--mint:#3ee8a8;--pink:#ff8fd0;--muted:light-dark(#4a463a,#bdb6a0);
+--sh:light-dark(#0d0d0d,#000);--b:3px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip;
+background-image:radial-gradient(light-dark(#0d0d0d22,#f6f1de18) 1.4px,transparent 1.6px);background-size:22px 22px}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+
+/* neo-brutal primitives */
+.box{background:var(--card);border:var(--b) solid var(--line);border-radius:14px;box-shadow:6px 6px 0 var(--sh)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border:var(--b) solid #0d0d0d;border-radius:12px;
+background:var(--hot);color:#0d0d0d;font-weight:700;cursor:pointer;box-shadow:4px 4px 0 var(--sh);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--sh)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--sh)}
+.btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+input,textarea{width:100%;font-size:16px;padding:12px 14px;border:var(--b) solid var(--line);border-radius:10px;background:var(--card);box-shadow:3px 3px 0 var(--sh) inset}
+textarea{resize:vertical;min-height:64px}
+label{font-weight:700;font-size:14px;display:block;margin:0 0 6px}
+
+/* header */
+header{padding:22px 0 8px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo h1{font-size:clamp(32px,6vw,52px);letter-spacing:-.01em;text-shadow:3px 3px 0 var(--hot)}
+.sticker{background:var(--mint);color:#0d0d0d;border:var(--b) solid #0d0d0d;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;transform:rotate(-6deg);box-shadow:3px 3px 0 var(--sh)}
+.daynav{display:flex;align-items:center;gap:8px}
+.daynav .btn{padding:0 14px}
+#dayLabel{font-weight:700;padding:0 6px;text-align:center;min-width:9em}
+
+/* stage */
+.stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);padding:22px 0 30px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.tilt{transform-style:preserve-3d;transition:transform .25s ease-out;transform:perspective(1100px)}
+
+/* hero card with vinyl */
+.hero{position:relative;background:var(--hot);color:#0d0d0d;border:var(--b) solid #0d0d0d;border-radius:20px;box-shadow:10px 10px 0 var(--sh);padding:clamp(18px,3vw,30px);
+display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:space-between;overflow:visible}
+.disc-zone{position:relative;height:clamp(220px,34vw,330px);transform-style:preserve-3d;transform:translateZ(30px);margin-right:8px}
+.sleeve{position:absolute;left:4px;top:4px;width:clamp(200px,30vw,300px);aspect-ratio:1;background:var(--blue);border:var(--b) solid #0d0d0d;border-radius:12px;box-shadow:8px 8px 0 #0d0d0d;
+display:grid;place-items:center;overflow:hidden;transform:translateZ(20px) rotate(-4deg)}
+.sleeve span{font-family:"Archivo Black",sans-serif;font-size:clamp(40px,7vw,72px);color:var(--bg);line-height:.9;text-align:center;-webkit-text-stroke:2px #0d0d0d;transform:rotate(-12deg)}
+.vinyl{position:absolute;left:clamp(90px,15vw,150px);top:4%;width:clamp(200px,29vw,290px);max-width:calc(100% - clamp(90px,15vw,150px));aspect-ratio:1}
+.vinyl svg{width:100%;height:100%;display:block;animation:spin 3.2s linear infinite;filter:drop-shadow(6px 6px 0 #0d0d0d)}
+.vinyl.stop svg{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+.meta{transform:translateZ(24px)}
+.meta .kicker{font-weight:700;font-size:14px;background:#0d0d0d;color:var(--hot);display:inline-block;padding:3px 10px;border-radius:6px;margin-bottom:10px}
+#songTitle{font-size:clamp(30px,4.6vw,48px);overflow-wrap:anywhere}
+#songArtist{font-size:20px;font-weight:700;margin-top:6px}
+.meta .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.meta .by{font-size:14px;font-weight:500}
+.listen{background:var(--card);color:var(--ink)}
+
+/* add form */
+.addf{display:grid;gap:12px;background:var(--card);color:var(--ink);border:var(--b) solid #0d0d0d;border-radius:14px;padding:16px;box-shadow:6px 6px 0 #0d0d0d;transform:translateZ(24px)}
+.addf .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.addf .two{grid-template-columns:minmax(0,1fr)}}
+
+/* rating */
+.side{display:grid;gap:clamp(20px,3vw,30px);align-content:start}
+.rate{padding:clamp(16px,2.5vw,24px)}
+.rate h2{font-size:28px;margin-bottom:4px}
+.sub{color:var(--muted);font-size:15px;margin:0 0 14px}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;perspective:600px}
+.key{height:58px;border:var(--b) solid #0d0d0d;border-radius:12px;font-family:"Archivo Black",sans-serif;font-size:22px;cursor:pointer;color:#0d0d0d;
+box-shadow:0 6px 0 #0d0d0d;transform:translateY(-3px);transition:transform .1s,box-shadow .1s}
+.key:hover{transform:translateY(-6px) rotateX(10deg);box-shadow:0 9px 0 #0d0d0d}
+.key:active,.key.on{transform:translateY(3px);box-shadow:0 0 0 #0d0d0d}
+.key.on{outline:3px solid var(--ink);outline-offset:3px}
+.rate form{display:grid;gap:12px;margin-top:14px}
+.rate .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#saveMsg{font-size:14px;font-weight:700}
+
+/* score */
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;padding:clamp(16px,2.5vw,24px);background:var(--mint);color:#0d0d0d;border-color:#0d0d0d}
+.big{display:grid;place-items:center;width:clamp(110px,16vw,140px);aspect-ratio:1;border:var(--b) solid #0d0d0d;border-radius:50%;background:#0d0d0d;color:var(--mint);
+box-shadow:6px 6px 0 var(--hot);transform:rotate(-6deg)}
+.big b{font-family:"Archivo Black",sans-serif;font-size:clamp(38px,6vw,52px);line-height:1}
+.big small{font-size:13px;font-weight:700;margin-top:-18px}
+.verdict{font-family:"Archivo Black",sans-serif;font-size:22px;line-height:1.1}
+.bars{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;align-items:end;height:84px;margin-top:10px}
+.bar{background:#0d0d0d;border-radius:4px 4px 0 0;min-height:3px;position:relative;transition:height .4s}
+.blab{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;font-size:13px;font-weight:700;text-align:center;margin-top:3px}
+
+/* votes */
+.votes{padding:clamp(16px,2.5vw,24px)}
+.votes h3{font-size:22px;margin-bottom:10px}
+.vlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.vlist li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:start;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
+.chip{display:grid;place-items:center;height:48px;border:var(--b) solid #0d0d0d;border-radius:10px;font-family:"Archivo Black",sans-serif;font-size:20px;color:#0d0d0d;box-shadow:3px 3px 0 #0d0d0d}
+.vlist .n{font-weight:700}
+.vlist .c{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+.empty{color:var(--muted);font-weight:500}
+
+/* hall of fame */
+.hall{background:#0d0d0d;color:#f6f1de;border-top:var(--b) solid #0d0d0d;padding:clamp(30px,5vw,54px) 0 60px;margin-top:10px}
+.hall h2{font-size:clamp(32px,5vw,48px);color:var(--bg);margin-bottom:6px}
+.hall .sub{color:#bdb6a0}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;margin-top:22px;perspective:1000px}
+.rec{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px;border:var(--b) solid #f6f1de;border-radius:14px;
+background:#1d1b16;box-shadow:6px 6px 0 var(--hot);transform:rotateX(8deg) rotateY(-6deg);transition:transform .2s,box-shadow .2s}
+.rec:hover,.rec:focus-visible{transform:rotateX(0) rotateY(0) translateZ(30px);box-shadow:10px 10px 0 var(--mint)}
+.rec .rank{font-family:"Archivo Black",sans-serif;font-size:34px;color:var(--bg);text-align:center}
+.rec>span:nth-child(2){text-align:start}.rec .t{font-weight:700;overflow-wrap:anywhere;line-height:1.25}
+.rec .a{color:#bdb6a0;font-size:14px}
+.rec .s{font-family:"Archivo Black",sans-serif;font-size:24px;background:var(--mint);color:#0d0d0d;border:2px solid #f6f1de;border-radius:10px;padding:4px 10px}
+#status{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;z-index:5;max-width:calc(100% - 32px)}
+#status:empty{display:none}
+.note{font-size:13px;color:var(--muted);margin-top:16px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <div class="logo"><h1>Banger of the day</h1><span class="sticker">1 song · 10 points</span></div>
+    <nav class="daynav" aria-label="Pick a day">
+      <button class="btn alt" id="prev" aria-label="Previous day">←</button>
+      <span id="dayLabel">Today</span>
+      <button class="btn alt" id="next" aria-label="Next day">→</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap stage">
+  <section class="hero tilt" id="hero">
+    <div class="disc-zone">
+      <div class="sleeve"><span>BOTD</span></div>
+      <div class="vinyl stop" id="vinyl">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="98" fill="#0d0d0d"/>
+          <g fill="none" stroke="#2c2c2c" stroke-width="1.4">
+            <circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="72"/><circle cx="100" cy="100" r="64"/><circle cx="100" cy="100" r="56"/><circle cx="100" cy="100" r="48"/>
+          </g>
+          <path d="M40 60 A70 70 0 0 1 90 32" stroke="#555" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="36" fill="#ffe94d" stroke="#0d0d0d" stroke-width="3"/>
+          <path d="M100 64 A36 36 0 0 1 136 100 L100 100Z" fill="#ff4d2e"/>
+          <circle cx="100" cy="100" r="5" fill="#0d0d0d"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="meta" id="songView" hidden>
+      <span class="kicker" id="kicker">Today's banger</span>
+      <h2 id="songTitle"></h2>
+      <div id="songArtist"></div>
+      <div class="row">
+        <a class="btn listen" id="listen" target="_blank" rel="noopener" hidden>▶ Listen</a>
+        <button class="btn alt listen" id="editSong" hidden>Change song</button>
+        <span class="by" id="songBy"></span>
+      </div>
+    </div>
+
+    <form class="addf" id="addForm" hidden>
+      <h2 style="font-size:26px" id="addHead">Drop today's song</h2>
+      <div class="two">
+        <div><label for="fTitle">Song</label><input id="fTitle" required maxlength="120" placeholder="Song title"></div>
+        <div><label for="fArtist">Artist</label><input id="fArtist" required maxlength="120" placeholder="Artist"></div>
+      </div>
+      <div><label for="fLink">Link (optional)</label><input id="fLink" type="url" maxlength="400" placeholder="https://open.spotify.com/…"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="addBtn">Put it on</button><button type="button" class="btn alt" id="cancelEdit" hidden>Cancel</button></div>
+    </form>
+  </section>
+
+  <div class="side">
+    <section class="box rate" id="rateBox">
+      <h2>Your verdict</h2>
+      <p class="sub" id="rateSub">Tap a score. You can change it any time today.</p>
+      <div class="keys" id="keys"></div>
+      <form id="rateForm">
+        <div><label for="who">Your name</label><input id="who" maxlength="40" placeholder="So the jury knows who you are" autocomplete="nickname"></div>
+        <div><label for="note">Hot take (optional)</label><textarea id="note" maxlength="280" placeholder="That bridge at 2:14…"></textarea></div>
+        <div class="acts"><button class="btn" id="saveRate" disabled>Lock it in</button><span id="saveMsg" role="status"></span></div>
+      </form>
+    </section>
+
+    <section class="box score tilt">
+      <div class="big"><b id="avg">–</b><small id="cnt">0 votes</small></div>
+      <div>
+        <div class="verdict" id="verdict">Waiting for votes</div>
+        <div class="bars" id="bars"></div>
+        <div class="blab"></div>
+      </div>
+    </section>
+
+    <section class="box votes">
+      <h3>The jury</h3>
+      <ul class="vlist" id="vlist"></ul>
+    </section>
+  </div>
+</main>
+
+<section class="hall">
+  <div class="wrap">
+    <h2>Hall of fame</h2>
+    <p class="sub">Every song so far, best average first. Tap one to revisit its day.</p>
+    <div class="shelf" id="shelf"></div>
+    <p class="note">Scores are saved for everyone who opens this page. No accounts: your browser remembers your vote, so you can change it later from the same device.</p>
+  </div>
+</section>
+
+<div id="status" role="status"></div>
+<div id="setup" class="box" hidden style="position:fixed;inset:auto 16px 16px;max-width:560px;margin:auto;padding:16px;z-index:6"><b>Almost there.</b> Paste your Firebase web config into <code>banger/config.js</code> to turn on shared voting. Steps are in <code>banger/README.md</code>.</div>
+
+<script src="config.js"></script>
+<script src="vendor/firebase-app-compat.js"></script>
+<script src="vendor/firebase-auth-compat.js"></script>
+<script src="vendor/firebase-firestore-compat.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const keyOf = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parseKey = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y,m-1,d); };
+const todayKey = () => keyOf(new Date());
+const COLORS = ['#ff4d2e','#ff6a2e','#ff8f2e','#ffb02e','#ffd42e','#d8ef3a','#a6ef4a','#6ee87a','#3ee8a8','#3ddcff'];
+const VERDICTS = [[9,'Certified banger'],[7.5,'Solid banger'],[6,'Bop'],[4.5,'Mid'],[3,'Skip'],[0,'Crime against ears']];
+
+let day = todayKey(), songs = {}, ratings = {}, me = null, db = null, canEditAll = false;
+let pick = 0, dirty = false, editing = false, names = {};
+
+/* keys */
+$('keys').innerHTML = COLORS.map((c,i) => `<button type="button" class="key" data-v="${i+1}" style="background:${c}" aria-label="Score ${i+1}">${i+1}</button>`).join('');
+$('bars').innerHTML = COLORS.map((c,i) => `<div class="bar" data-i="${i}" style="height:3px"></div>`).join('');
+document.querySelector('.blab').innerHTML = COLORS.map((c,i)=>`<span>${i+1}</span>`).join('');
+
+const status = (t, ms) => { $('status').textContent = t; if (ms) setTimeout(() => { if ($('status').textContent === t) $('status').textContent = ''; }, ms); };
+
+/* 3D tilt */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduce && matchMedia('(hover:hover)').matches) {
+  for (const el of document.querySelectorAll('.tilt')) {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5;
+      el.style.transform = `perspective(1100px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`;
+    });
+    el.addEventListener('pointerleave', () => el.style.transform = '');
+  }
+}
+
+function fmtDay(k) {
+  if (k === todayKey()) return 'Today';
+  const d = parseKey(k), y = new Date(); y.setDate(y.getDate()-1);
+  if (k === keyOf(y)) return 'Yesterday';
+  return d.toLocaleDateString(undefined, {weekday:'short', day:'numeric', month:'short'});
+}
+function shift(n) { const d = parseKey(day); d.setDate(d.getDate()+n); const k = keyOf(d); if (k > todayKey()) return; setDay(k); }
+function setDay(k) { day = k; pick = 0; dirty = false; editing = false; $('note').value = ''; render(); window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); }
+$('prev').onclick = () => shift(-1);
+$('next').onclick = () => shift(1);
+
+function dayVotes(k) {
+  const out = [];
+  for (const [uid, doc] of Object.entries(ratings)) { const v = doc.scores && doc.scores[k]; if (v && v.score >= 1 && v.score <= 10) out.push({uid, ...v}); }
+  return out.sort((a,b) => (b.at||0)-(a.at||0));
+}
+const avgOf = vs => vs.length ? vs.reduce((s,v)=>s+v.score,0)/vs.length : null;
+
+const nameOf = id => id === me ? 'You' : ((ratings[id] && ratings[id].name) || names[id] || 'Someone');
+
+function render() {
+  const s = songs[day], isToday = day === todayKey();
+  $('dayLabel').textContent = fmtDay(day);
+  $('next').disabled = isToday;
+
+  /* song */
+  const showForm = (!s && isToday) || editing;
+  $('songView').hidden = !s || editing;
+  $('addForm').hidden = !showForm || !db;
+  $('vinyl').classList.toggle('stop', !s);
+  if (s) {
+    $('kicker').textContent = isToday ? "Today's banger" : fmtDay(day)+"'s banger";
+    $('songTitle').textContent = s.title;
+    $('songArtist').textContent = s.artist;
+    const ok = typeof s.link === 'string' && s.link.startsWith('https://');
+    $('listen').hidden = !ok; if (ok) $('listen').href = s.link;
+    $('songBy').textContent = s.by === me ? 'Picked by you' : s.byName ? 'Picked by ' + s.byName : '';
+    $('editSong').hidden = !(db && (s.by === me || canEditAll));
+  }
+  if (!s && !isToday) {
+    $('songView').hidden = false; $('listen').hidden = true; $('editSong').hidden = true;
+    $('kicker').textContent = fmtDay(day); $('songTitle').textContent = 'Silence that day'; $('songArtist').textContent = 'No song was picked.'; $('songBy').textContent = '';
+  }
+  $('addHead').textContent = editing ? 'Change the song' : "Drop today's song";
+  $('cancelEdit').hidden = !editing;
+
+  /* my rating */
+  const mine = me && ratings[me] && ratings[me].scores && ratings[me].scores[day];
+  if (!dirty) { pick = mine ? mine.score : 0; $('note').value = mine ? (mine.note || '') : ''; }
+  for (const k of document.querySelectorAll('.key')) { k.classList.toggle('on', +k.dataset.v === pick); k.disabled = !s || !db; }
+  $('note').disabled = !s || !db;
+  $('saveRate').disabled = !s || !db || !pick || !dirty;
+  $('rateSub').textContent = !db ? 'Connecting…' : !s ? 'No song to rate yet.' : mine ? `You gave it ${mine.score}. Change it whenever.` : 'Tap a score, add a hot take, lock it in.';
+
+  /* score */
+  const vs = s ? dayVotes(day) : [], a = avgOf(vs);
+  $('avg').textContent = a == null ? '–' : a.toFixed(1);
+  $('cnt').textContent = vs.length + (vs.length === 1 ? ' vote' : ' votes');
+  $('verdict').textContent = a == null ? (s ? 'Waiting for votes' : 'No song yet') : VERDICTS.find(([t]) => a >= t)[1];
+  const hist = Array(10).fill(0); vs.forEach(v => hist[v.score-1]++);
+  const mx = Math.max(1, ...hist);
+  document.querySelectorAll('.bar').forEach((b,i) => { b.style.height = hist[i] ? (hist[i]/mx*100)+'%' : '3px'; b.title = hist[i] + ' × ' + (i+1); });
+
+  /* jury */
+  $('vlist').innerHTML = vs.length ? vs.map(v => `<li><span class="chip" style="background:${COLORS[v.score-1]}">${+v.score}</span><div><div class="n">${esc(nameOf(v.uid))}</div>${v.note ? `<div class="c">${esc(v.note)}</div>` : ''}</div></li>`).join('')
+    : `<li style="display:block" class="empty">${s ? 'Nobody has voted yet. Be first.' : 'Votes show up here.'}</li>`;
+
+  /* hall */
+  const rows = Object.entries(songs).map(([k, so]) => { const v = dayVotes(k); return {k, so, a: avgOf(v), n: v.length}; })
+    .sort((x,y) => (y.a ?? -1) - (x.a ?? -1) || y.k.localeCompare(x.k));
+  $('shelf').innerHTML = rows.length ? rows.map((r,i) => `<button class="rec" data-k="${esc(r.k)}"><span class="rank">${i+1}</span><span><span class="t">${esc(r.so.title)}</span><br><span class="a">${esc(r.so.artist)} · ${esc(fmtDay(r.k))} · ${r.n} ${r.n===1?'vote':'votes'}</span></span><span class="s">${r.a==null?'–':r.a.toFixed(1)}</span></button>`).join('')
+    : '<p class="empty" style="color:#bdb6a0">The shelf is empty. Today\'s song will be the first record on it.</p>';
+
+}
+
+$('keys').addEventListener('click', e => { const k = e.target.closest('.key'); if (!k || k.disabled) return; pick = +k.dataset.v; dirty = true; render(); });
+$('note').addEventListener('input', () => { if (!dirty) { dirty = true; } $('saveRate').disabled = !pick; });
+$('shelf').addEventListener('click', e => { const r = e.target.closest('.rec'); if (r) setDay(r.dataset.k); });
+$('editSong').onclick = () => { const s = songs[day]; editing = true; $('fTitle').value = s.title; $('fArtist').value = s.artist; $('fLink').value = s.link || ''; render(); $('fTitle').focus(); };
+$('cancelEdit').onclick = () => { editing = false; render(); };
+
+let saving = false;
+$('rateForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!db || !me || !pick || saving) return;
+  saving = true; $('saveRate').disabled = true; $('saveMsg').textContent = 'Saving…';
+  try {
+    const ref = db.doc('ratings/' + me);
+    const snap = await ref.get();
+    const cur = snap.exists ? {...snap.data()} : {};
+    const scores = {...(cur.scores || {})};
+    scores[day] = {score: pick, note: $('note').value.trim().slice(0,280), at: Date.now()};
+    const name = $('who').value.trim().slice(0,40);
+    try { localStorage.setItem('botd-name', name); } catch {}
+    await ref.set({uid: me, name, scores});
+    dirty = false; $('saveMsg').textContent = 'Locked in ✓';
+    setTimeout(() => { if ($('saveMsg').textContent === 'Locked in ✓') $('saveMsg').textContent = ''; }, 2500);
+  } catch (err) { $('saveMsg').textContent = "Couldn't save. Check your connection and try again."; }
+  saving = false; render();
+});
+
+$('addForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!db) return;
+  const title = $('fTitle').value.trim(), artist = $('fArtist').value.trim(), link = $('fLink').value.trim();
+  if (!title || !artist) return;
+  if (link && !link.startsWith('https://')) { status('Links need to start with https://', 3000); return; }
+  $('addBtn').disabled = true;
+  try {
+    const ref = db.doc('songs/' + day);
+    const snap = await ref.get();
+    if (snap.exists && !editing) { status('Someone just picked a song for today!', 3500); }
+    else {
+      const prev = snap.exists ? snap.data() : null;
+      await ref.set({day, title, artist, link, by: prev && prev.by ? prev.by : me, byName: prev ? (prev.byName || '') : $('who').value.trim().slice(0,40), at: prev && prev.at ? prev.at : Date.now()});
+      $('fTitle').value = $('fArtist').value = $('fLink').value = '';
+      editing = false;
+    }
+  } catch { status("Couldn't save the song. Try again.", 4000); }
+  $('addBtn').disabled = false; render();
+});
+
+render();
+
+/* connect */
+try { $('who').value = localStorage.getItem('botd-name') || ''; } catch {}
+if (day === '2026-12-16') { $('fTitle').value = 'The Boxer'; $('fArtist').value = 'Simon & Garfunkel'; }
+(async () => {
+  const cfg = window.FIREBASE_CONFIG;
+  if (!cfg || !cfg.apiKey || !window.firebase) { $('setup').hidden = false; $('rateSub').textContent = 'Voting turns on once Firebase is connected.'; return; }
+  const t = setTimeout(() => status('Still connecting…'), 10000);
+  try {
+    firebase.initializeApp(cfg);
+    const cred = await firebase.auth().signInAnonymously();
+    me = cred.user.uid; canEditAll = true;
+    db = firebase.firestore();
+    let got = 0;
+    const done = () => { if (++got >= 2) { clearTimeout(t); status(''); } };
+    db.collection('songs').onSnapshot(q => { songs = {}; for (const d of q.docs) { const v = d.data(); const k = v.day || d.id; if (k) songs[k] = v; } render(); done(); }, () => status("Couldn't load songs."));
+    db.collection('ratings').onSnapshot(q => { ratings = {}; for (const d of q.docs) { const v = d.data(); const k = v.uid || d.id; if (k) ratings[k] = v; } render(); done(); }, () => status("Couldn't load ratings."));
+    render();
+  } catch (err) { clearTimeout(t); console.error(err); status("Couldn't connect to the vote database."); }
+})();
+
+/* roll over to a new day at midnight */
+setInterval(() => { const k = todayKey(); if (day < k && !songs[day] && !dirty) setDay(k); $('next').disabled = day === k; }, 60000);
+}
+</script>
+</body>
+</html>
