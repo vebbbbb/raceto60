@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Banger of the day</title>
-<meta name="description" content="A shared daily song rating board for a team: someone adds today's song, everyone rates it from 1 to 10 with an optional comment, and the page shows the average, the score spread and a hall of fame of past bangers. Neo-brutalist look with thick black outlines, hard shadows and loud flat colours, mixed with 3D tilting cards and a spinning vinyl record. Like a music poll, song of the day or listening club scoreboard.">
+<meta name="description" content="A shared daily song rating board for a team: people request songs into a queue, one is spun as today's locked song with a Spotify player, everyone rates it from 1 to 10 with an optional comment, and the page shows the average, the score spread and a hall of fame of past bangers. Neo-brutalist look with thick black outlines, hard shadows and loud flat colours, mixed with 3D tilting cards and a spinning vinyl record. Like a music poll, song of the day or listening club scoreboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -24,7 +24,7 @@ a{color:inherit}
 /* neo-brutal primitives */
 .box{background:var(--card);border:var(--b) solid var(--line);border-radius:14px;box-shadow:6px 6px 0 var(--sh)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border:var(--b) solid #0d0d0d;border-radius:12px;
-background:var(--hot);color:#0d0d0d;font-weight:700;cursor:pointer;box-shadow:4px 4px 0 var(--sh);transition:transform .12s,box-shadow .12s}
+background:var(--hot);color:#0d0d0d;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:4px 4px 0 var(--sh);transition:transform .12s,box-shadow .12s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--sh)}
 .btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--sh)}
 .btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
@@ -67,6 +67,28 @@ display:grid;place-items:center;overflow:hidden;transform:translateZ(20px) rotat
 .meta .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
 .meta .by{font-size:14px;font-weight:500}
 .listen{background:var(--card);color:var(--ink)}
+.spot{background:#1ed760}
+.embed{margin-top:14px;border:var(--b) solid #0d0d0d;border-radius:14px;box-shadow:5px 5px 0 #0d0d0d;overflow:hidden;background:#0d0d0d;line-height:0}
+.embed iframe{width:100%;height:152px;border:0}
+.pull{display:grid;gap:12px;background:var(--card);color:var(--ink);border:var(--b) solid #0d0d0d;border-radius:14px;padding:16px;box-shadow:6px 6px 0 #0d0d0d;transform:translateZ(24px)}
+.pull .nx{font-family:"Archivo Black",sans-serif;font-size:clamp(22px,3vw,30px);line-height:1.1;overflow-wrap:anywhere}
+.reqs{background:var(--pink);color:#0d0d0d;border-top:var(--b) solid #0d0d0d;padding:clamp(30px,5vw,50px) 0}
+.reqs h2{font-size:clamp(30px,4.5vw,44px)}
+.reqs .sub{color:#3a1f30}
+.rq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,3vw,36px);margin-top:18px;align-items:start}
+@media(max-width:860px){.rq{grid-template-columns:minmax(0,1fr)}}
+.rq form{display:grid;gap:12px;background:#fffdf5;border:var(--b) solid #0d0d0d;border-radius:14px;padding:16px;box-shadow:6px 6px 0 #0d0d0d}
+.rq form input{background:#fffdf5;color:#0d0d0d;border-color:#0d0d0d}
+.rq form label{color:#0d0d0d}
+.queue{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:q}
+.queue li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;background:#fffdf5;border:var(--b) solid #0d0d0d;border-radius:12px;box-shadow:4px 4px 0 #0d0d0d;counter-increment:q}
+.queue li::before{content:counter(q);font-family:"Archivo Black",sans-serif;font-size:26px;text-align:center}
+.queue li.empty-q{display:block;box-shadow:none;border-style:dashed}
+.queue li.empty-q::before{content:none}
+.queue .t{font-weight:700;overflow-wrap:anywhere;line-height:1.25}
+.queue .a{font-size:14px;color:#4a2a3c}
+.queue .qa{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.queue .btn{min-height:44px;padding:0 12px;font-size:14px}
 
 /* add form */
 .addf{display:grid;gap:12px;background:var(--card);color:var(--ink);border:var(--b) solid #0d0d0d;border-radius:14px;padding:16px;box-shadow:6px 6px 0 #0d0d0d;transform:translateZ(24px)}
@@ -163,21 +185,20 @@ background:#1d1b16;box-shadow:6px 6px 0 var(--hot);transform:rotateX(8deg) rotat
       <h2 id="songTitle"></h2>
       <div id="songArtist"></div>
       <div class="row">
-        <a class="btn listen" id="listen" target="_blank" rel="noopener" hidden>▶ Listen</a>
-        <button class="btn alt listen" id="editSong" hidden>Change song</button>
+        <a class="btn spot" id="spot" hidden>▶ Play in Spotify</a>
+        <a class="btn listen" id="listen" target="_blank" rel="noopener" hidden>Open link</a>
         <span class="by" id="songBy"></span>
       </div>
+      <div class="embed" id="embed" hidden></div>
     </div>
 
-    <form class="addf" id="addForm" hidden>
-      <h2 style="font-size:26px" id="addHead">Drop today's song</h2>
-      <div class="two">
-        <div><label for="fTitle">Song</label><input id="fTitle" required maxlength="120" placeholder="Song title"></div>
-        <div><label for="fArtist">Artist</label><input id="fArtist" required maxlength="120" placeholder="Artist"></div>
-      </div>
-      <div><label for="fLink">Link (optional)</label><input id="fLink" type="url" maxlength="400" placeholder="https://open.spotify.com/…"></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="addBtn">Put it on</button><button type="button" class="btn alt" id="cancelEdit" hidden>Cancel</button></div>
-    </form>
+    <div class="pull" id="pullBox" hidden>
+      <span class="kicker" style="background:#0d0d0d;color:var(--hot);justify-self:start;font-weight:700;font-size:14px;padding:3px 10px;border-radius:6px">Next up in the queue</span>
+      <div class="nx" id="nextTitle"></div>
+      <div id="nextBy" style="font-size:15px"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="pullBtn">Spin it as today's song</button><a class="btn alt" href="#requests">Pick another</a></div>
+      <p class="sub" style="margin:0;font-size:14px">Once it's spun, today's song is locked for the day.</p>
+    </div>
   </section>
 
   <div class="side">
@@ -208,6 +229,25 @@ background:#1d1b16;box-shadow:6px 6px 0 var(--hot);transform:rotateX(8deg) rotat
   </div>
 </main>
 
+<section class="reqs" id="requests">
+  <div class="wrap">
+    <h2>Request box</h2>
+    <p class="sub">Suggest a song for a future day. Each morning the first person in spins the next one, or picks any from the queue.</p>
+    <div class="rq">
+      <form id="reqForm">
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">
+          <div><label for="fTitle">Song</label><input id="fTitle" required maxlength="120" placeholder="Song title"></div>
+          <div><label for="fArtist">Artist</label><input id="fArtist" required maxlength="120" placeholder="Artist"></div>
+        </div>
+        <div><label for="fLink">Spotify link (optional)</label><input id="fLink" maxlength="400" placeholder="https://open.spotify.com/track/…"></div>
+        <div><label for="fWho">Requested by</label><input id="fWho" maxlength="40" placeholder="Your name" autocomplete="nickname"></div>
+        <div><button class="btn" id="reqBtn">Add to the queue</button></div>
+      </form>
+      <ul class="queue" id="queue"></ul>
+    </div>
+  </div>
+</section>
+
 <section class="hall">
   <div class="wrap">
     <h2>Hall of fame</h2>
@@ -236,7 +276,7 @@ const COLORS = ['#ff4d2e','#ff6a2e','#ff8f2e','#ffb02e','#ffd42e','#d8ef3a','#a6
 const VERDICTS = [[9,'Certified banger'],[7.5,'Solid banger'],[6,'Bop'],[4.5,'Mid'],[3,'Skip'],[0,'Crime against ears']];
 
 let day = todayKey(), songs = {}, ratings = {}, me = null, db = null, canEditAll = false;
-let pick = 0, dirty = false, editing = false, names = {};
+let pick = 0, dirty = false, names = {};
 
 /* keys */
 $('keys').innerHTML = COLORS.map((c,i) => `<button type="button" class="key" data-v="${i+1}" style="background:${c}" aria-label="Score ${i+1}">${i+1}</button>`).join('');
@@ -264,7 +304,7 @@ function fmtDay(k) {
   return d.toLocaleDateString(undefined, {weekday:'short', day:'numeric', month:'short'});
 }
 function shift(n) { const d = parseKey(day); d.setDate(d.getDate()+n); const k = keyOf(d); if (k > todayKey()) return; setDay(k); }
-function setDay(k) { day = k; pick = 0; dirty = false; editing = false; $('note').value = ''; render(); window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); }
+function setDay(k) { day = k; pick = 0; dirty = false; $('note').value = ''; render(); window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); }
 $('prev').onclick = () => shift(-1);
 $('next').onclick = () => shift(1);
 
@@ -275,6 +315,9 @@ function dayVotes(k) {
 }
 const avgOf = vs => vs.length ? vs.reduce((s,v)=>s+v.score,0)/vs.length : null;
 
+let requests = {};
+const spotId = l => { const m = String(l || '').match(/^(?:https:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?track\/|spotify:track:)([A-Za-z0-9]{22})/); return m ? m[1] : null; };
+const queue = () => { const used = new Set(Object.values(songs).map(x => x.req).filter(Boolean)); return Object.entries(requests).map(([id, r]) => ({id, ...r})).filter(r => !used.has(r.id)).sort((a,b) => (a.at||0)-(b.at||0)); };
 const nameOf = id => id === me ? 'You' : ((ratings[id] && ratings[id].name) || names[id] || 'Someone');
 
 function render() {
@@ -283,25 +326,39 @@ function render() {
   $('next').disabled = isToday;
 
   /* song */
-  const showForm = (!s && isToday) || editing;
-  $('songView').hidden = !s || editing;
-  $('addForm').hidden = !showForm || !db;
+  const q = queue(), nx = q[0];
+  $('songView').hidden = !s;
+  $('pullBox').hidden = !(db && !s && isToday && nx);
+  if (nx) { $('nextTitle').textContent = nx.title + ' – ' + nx.artist; $('nextBy').textContent = nx.name ? 'Requested by ' + nx.name : ''; }
   $('vinyl').classList.toggle('stop', !s);
   if (s) {
     $('kicker').textContent = isToday ? "Today's banger" : fmtDay(day)+"'s banger";
     $('songTitle').textContent = s.title;
     $('songArtist').textContent = s.artist;
-    const ok = typeof s.link === 'string' && s.link.startsWith('https://');
-    $('listen').hidden = !ok; if (ok) $('listen').href = s.link;
-    $('songBy').textContent = s.by === me ? 'Picked by you' : s.byName ? 'Picked by ' + s.byName : '';
-    $('editSong').hidden = !(db && (s.by === me || canEditAll));
+    const id = spotId(s.link), web = typeof s.link === 'string' && s.link.startsWith('https://');
+    $('spot').hidden = false;
+    $('spot').href = id ? 'spotify:track:' + id : 'https://open.spotify.com/search/' + encodeURIComponent(s.title + ' ' + s.artist);
+    $('spot').textContent = id ? '▶ Play in Spotify' : '▶ Find on Spotify';
+    $('spot').target = id ? '_self' : '_blank';
+    $('listen').hidden = !web || !!id; if (web) $('listen').href = s.link;
+    $('songBy').textContent = s.byName ? 'Requested by ' + s.byName : '';
+    if ($('embed').dataset.id !== (id || '')) {
+      $('embed').dataset.id = id || '';
+      $('embed').innerHTML = id ? `<iframe title="Spotify player" src="https://open.spotify.com/embed/track/${id}?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>` : '';
+    }
+    $('embed').hidden = !id;
   }
-  if (!s && !isToday) {
-    $('songView').hidden = false; $('listen').hidden = true; $('editSong').hidden = true;
-    $('kicker').textContent = fmtDay(day); $('songTitle').textContent = 'Silence that day'; $('songArtist').textContent = 'No song was picked.'; $('songBy').textContent = '';
+  if (!s) {
+    $('songView').hidden = !!(isToday && db && nx);
+    $('spot').hidden = $('listen').hidden = $('embed').hidden = true; $('songBy').textContent = '';
+    $('kicker').textContent = isToday ? "Today's banger" : fmtDay(day);
+    $('songTitle').textContent = isToday ? 'Nothing spinning yet' : 'Silence that day';
+    $('songArtist').textContent = isToday ? 'The queue is empty. Request a song below, then spin it.' : 'No song was picked.';
   }
-  $('addHead').textContent = editing ? 'Change the song' : "Drop today's song";
-  $('cancelEdit').hidden = !editing;
+
+  /* queue */
+  $('queue').innerHTML = q.length ? q.map((r,i) => `<li><span><span class="t">${esc(r.title)}</span><br><span class="a">${esc(r.artist)}${r.name ? ' · requested by ' + esc(r.name) : ''}${spotId(r.link) ? ' · Spotify ✓' : ''}</span></span><span class="qa">${db && !songs[todayKey()] ? `<button class="btn" data-play="${esc(r.id)}">Spin today</button>` : ''}${r.by === me ? `<button class="btn alt" data-del="${esc(r.id)}" aria-label="Remove request">Remove</button>` : ''}</span></li>`).join('')
+    : '<li class="empty-q">The queue is empty. Be the one with taste.</li>';
 
   /* my rating */
   const mine = me && ratings[me] && ratings[me].scores && ratings[me].scores[day];
@@ -335,8 +392,6 @@ function render() {
 $('keys').addEventListener('click', e => { const k = e.target.closest('.key'); if (!k || k.disabled) return; pick = +k.dataset.v; dirty = true; render(); });
 $('note').addEventListener('input', () => { if (!dirty) { dirty = true; } $('saveRate').disabled = !pick; });
 $('shelf').addEventListener('click', e => { const r = e.target.closest('.rec'); if (r) setDay(r.dataset.k); });
-$('editSong').onclick = () => { const s = songs[day]; editing = true; $('fTitle').value = s.title; $('fArtist').value = s.artist; $('fLink').value = s.link || ''; render(); $('fTitle').focus(); };
-$('cancelEdit').onclick = () => { editing = false; render(); };
 
 let saving = false;
 $('rateForm').addEventListener('submit', async e => {
@@ -358,32 +413,50 @@ $('rateForm').addEventListener('submit', async e => {
   saving = false; render();
 });
 
-$('addForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  if (!db) return;
-  const title = $('fTitle').value.trim(), artist = $('fArtist').value.trim(), link = $('fLink').value.trim();
-  if (!title || !artist) return;
-  if (link && !link.startsWith('https://')) { status('Links need to start with https://', 3000); return; }
-  $('addBtn').disabled = true;
+async function spin(r) {
+  if (!db || !r) return;
+  const k = todayKey();
+  $('pullBtn').disabled = true;
   try {
-    const ref = db.doc('songs/' + day);
+    const ref = db.doc('songs/' + k);
     const snap = await ref.get();
-    if (snap.exists && !editing) { status('Someone just picked a song for today!', 3500); }
-    else {
-      const prev = snap.exists ? snap.data() : null;
-      await ref.set({day, title, artist, link, by: prev && prev.by ? prev.by : me, byName: prev ? (prev.byName || '') : $('who').value.trim().slice(0,40), at: prev && prev.at ? prev.at : Date.now()});
-      $('fTitle').value = $('fArtist').value = $('fLink').value = '';
-      editing = false;
-    }
-  } catch { status("Couldn't save the song. Try again.", 4000); }
-  $('addBtn').disabled = false; render();
+    if (snap.exists) status('Someone already spun today\'s song.', 3500);
+    else await ref.set({day: k, title: r.title, artist: r.artist, link: r.link || '', req: r.id, by: me, byName: r.name || '', at: Date.now()});
+    setDay(k);
+  } catch { status('Today\'s song is already locked in.', 3500); }
+  $('pullBtn').disabled = false;
+}
+$('pullBtn').onclick = () => spin(queue()[0]);
+$('queue').addEventListener('click', async e => {
+  const p = e.target.closest('[data-play]'), d = e.target.closest('[data-del]');
+  if (p) spin(queue().find(r => r.id === p.dataset.play));
+  if (d && db) { try { await db.doc('requests/' + d.dataset.del).delete(); } catch { status("Couldn't remove it.", 3000); } }
+});
+$('reqForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!db) { status('Still connecting…', 2500); return; }
+  const title = $('fTitle').value.trim(), artist = $('fArtist').value.trim(), name = $('fWho').value.trim().slice(0,40);
+  let link = $('fLink').value.trim();
+  if (!title || !artist) return;
+  const id = spotId(link);
+  if (id) link = 'https://open.spotify.com/track/' + id;
+  else if (link && !link.startsWith('https://')) { status('Paste a Spotify track link (or any https:// link).', 3500); return; }
+  $('reqBtn').disabled = true;
+  try {
+    await db.collection('requests').add({title, artist, link, name, by: me, at: Date.now()});
+    $('fTitle').value = $('fArtist').value = $('fLink').value = '';
+    try { localStorage.setItem('botd-name', name); } catch {}
+    if (!$('who').value) $('who').value = name;
+    status('Added to the queue ✓', 2500);
+  } catch { status("Couldn't add the request. Try again.", 4000); }
+  $('reqBtn').disabled = false;
 });
 
 render();
 
 /* connect */
 try { $('who').value = localStorage.getItem('botd-name') || ''; } catch {}
-if (day === '2026-12-16') { $('fTitle').value = 'The Boxer'; $('fArtist').value = 'Simon & Garfunkel'; }
+try { $('fWho').value = localStorage.getItem('botd-name') || ''; } catch {}
 (async () => {
   const cfg = window.FIREBASE_CONFIG;
   if (!cfg || !cfg.apiKey || !window.firebase) { $('setup').hidden = false; $('rateSub').textContent = 'Voting turns on once Firebase is connected.'; return; }
@@ -394,9 +467,10 @@ if (day === '2026-12-16') { $('fTitle').value = 'The Boxer'; $('fArtist').value 
     me = cred.user.uid; canEditAll = true;
     db = firebase.firestore();
     let got = 0;
-    const done = () => { if (++got >= 2) { clearTimeout(t); status(''); } };
+    const done = () => { if (++got >= 3) { clearTimeout(t); status(''); } };
     db.collection('songs').onSnapshot(q => { songs = {}; for (const d of q.docs) { const v = d.data(); const k = v.day || d.id; if (k) songs[k] = v; } render(); done(); }, () => status("Couldn't load songs."));
     db.collection('ratings').onSnapshot(q => { ratings = {}; for (const d of q.docs) { const v = d.data(); const k = v.uid || d.id; if (k) ratings[k] = v; } render(); done(); }, () => status("Couldn't load ratings."));
+    db.collection('requests').onSnapshot(q => { requests = {}; for (const d of q.docs) requests[d.id] = d.data(); render(); done(); }, () => { requests = {}; render(); done(); });
     render();
   } catch (err) { clearTimeout(t); console.error(err); status("Couldn't connect to the vote database."); }
 })();
