@@ -17,5 +17,10 @@ One song a day. Everyone rates it 1–10. No accounts.
 
 ## Daily use
 
-Open the page, drop today's song (title, artist, optional link), and share the link. Everyone taps a score.
-Past days and the hall of fame are below.
+- Anyone can add songs to the **Request box** (title, artist, optional Spotify track link).
+- Each morning the first person in clicks **Spin it** to make the next request today's song, or picks any request from the queue.
+- Once spun, today's song is locked (the Firestore rules forbid edits). Everyone rates it 1-10.
+- **Play in Spotify** opens the track in the Spotify app; tracks with a Spotify link also get Spotify's player on the page.
+  Browsers don't allow true autoplay, so starting playback takes one click.
+
+If you change `firestore.rules`, paste it into Firebase > Firestore > Rules and click Publish.
