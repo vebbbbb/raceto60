@@ -85,6 +85,8 @@ display:grid;place-items:center;overflow:hidden;transform:translateZ(20px) rotat
 .queue li::before{content:counter(q);font-family:"Archivo Black",sans-serif;font-size:26px;text-align:center}
 .queue li.empty-q{display:block;box-shadow:none;border-style:dashed}
 .queue li.empty-q::before{content:none}
+.queue li.cool{opacity:.6}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:#0d0d0d;color:var(--pink);border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:1px}
 .queue .t{font-weight:700;overflow-wrap:anywhere;line-height:1.25}
 .queue .a{font-size:14px;color:#4a2a3c}
 .queue .qa{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
@@ -193,11 +195,11 @@ background:#1d1b16;box-shadow:6px 6px 0 var(--hot);transform:rotateX(8deg) rotat
     </div>
 
     <div class="pull" id="pullBox" hidden>
-      <span class="kicker" style="background:#0d0d0d;color:var(--hot);justify-self:start;font-weight:700;font-size:14px;padding:3px 10px;border-radius:6px">Next up in the queue</span>
+      <span class="kicker" style="background:#0d0d0d;color:var(--hot);justify-self:start;font-weight:700;font-size:14px;padding:3px 10px;border-radius:6px">Random pick</span>
       <div class="nx" id="nextTitle"></div>
       <div id="nextBy" style="font-size:15px"></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="pullBtn">Spin it as today's song</button><a class="btn alt" href="#requests">Pick another</a></div>
-      <p class="sub" style="margin:0;font-size:14px">Once it's spun, today's song is locked for the day.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="pullBtn">Spin a random song</button><a class="btn alt" href="#requests">See the queue</a></div>
+      <p class="sub" style="margin:0;font-size:14px" id="pullNote">Once it's spun, today's song is locked for the day.</p>
     </div>
   </section>
 
@@ -232,7 +234,7 @@ background:#1d1b16;box-shadow:6px 6px 0 var(--hot);transform:rotateX(8deg) rotat
 <section class="reqs" id="requests">
   <div class="wrap">
     <h2>Request box</h2>
-    <p class="sub">Suggest a song for a future day. Each morning the first person in spins the next one, or picks any from the queue.</p>
+    <p class="sub">Suggest a song for a future day. Each morning the first person in spins a random one. Whoever had the last song sits out the next spin.</p>
     <div class="rq">
       <form id="reqForm">
         <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">
@@ -346,6 +348,15 @@ let requests = {};
 /* Spotify links for songs that were spun before they had one (the saved song itself is locked). */
 const LINK_FIX = {'2026-12-16': 'https://open.spotify.com/track/76TZCvJ8GitQ2FA1q5dKu0'};
 const spotId = l => { const m = String(l || '').match(/^(?:https:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?track\/|spotify:track:)([A-Za-z0-9]{22})/); return m ? m[1] : null; };
+/* Cooldown: the requester of the most recent song before today can't be picked today. */
+const lastSong = () => { const k = Object.keys(songs).filter(x => x < todayKey()).sort().pop(); return k ? songs[k] : null; };
+const lower = x => String(x || '').trim().toLowerCase();
+const onCooldown = r => {
+  const l = lastSong(); if (!l) return false;
+  const lb = l.reqBy || (requests[l.req] && requests[l.req].by), ln = lower(l.byName);
+  return (!!lb && r.by === lb) || (!!ln && lower(r.name) === ln);
+};
+const eligible = () => queue().filter(r => !onCooldown(r));
 const queue = () => { const used = new Set(Object.values(songs).map(x => x.req).filter(Boolean)); return Object.entries(requests).map(([id, r]) => ({id, ...r})).filter(r => !used.has(r.id)).sort((a,b) => (a.at||0)-(b.at||0)); };
 const nameOf = id => id === me ? 'You' : ((ratings[id] && ratings[id].name) || names[id] || 'Someone');
 
@@ -355,10 +366,15 @@ function render() {
   $('next').disabled = isToday;
 
   /* song */
-  const q = queue(), nx = q[0];
+  const q = queue(), el = q.filter(r => !onCooldown(r)), nx = q.length > 0;
   $('songView').hidden = !s;
   $('pullBox').hidden = !(db && !s && isToday && nx);
-  if (nx) { $('nextTitle').textContent = nx.title + ' – ' + nx.artist; $('nextBy').textContent = nx.name ? 'Requested by ' + nx.name : ''; }
+  if (nx && !rolling) {
+    const lb = lastSong();
+    $('nextTitle').textContent = el.length ? `${el.length} ${el.length === 1 ? 'song' : 'songs'} in the hat` : 'Everyone in the queue is on cooldown';
+    $('nextBy').textContent = el.length ? (el.length < q.length ? `${q.length - el.length} sitting out: ${lb && lb.byName ? lb.byName + ' had the last song.' : 'their requester had the last song.'}` : 'Any of them could be today\'s banger.') : 'Request a song from someone else, then spin.';
+    $('pullBtn').disabled = !el.length;
+  }
   $('vinyl').classList.toggle('stop', !(s && playing));
   if (s) {
     $('kicker').textContent = isToday ? "Today's banger" : fmtDay(day)+"'s banger";
@@ -382,7 +398,7 @@ function render() {
   }
 
   /* queue */
-  $('queue').innerHTML = q.length ? q.map((r,i) => `<li><span><span class="t">${esc(r.title)}</span><br><span class="a">${esc(r.artist)}${r.name ? ' · requested by ' + esc(r.name) : ''}${spotId(r.link) ? ' · Spotify ✓' : ''}</span></span><span class="qa">${db && !songs[todayKey()] ? `<button class="btn" data-play="${esc(r.id)}">Spin today</button>` : ''}${r.by === me ? `<button class="btn alt" data-del="${esc(r.id)}" aria-label="Remove request">Remove</button>` : ''}</span></li>`).join('')
+  $('queue').innerHTML = q.length ? q.map((r,i) => `<li${onCooldown(r) ? ' class="cool"' : ''}><span><span class="t">${esc(r.title)}</span><br><span class="a">${esc(r.artist)}${r.name ? ' · requested by ' + esc(r.name) : ''}${spotId(r.link) ? ' · Spotify ✓' : ''}</span>${onCooldown(r) ? '<span class="tag">Cooldown</span>' : ''}</span><span class="qa">${r.by === me ? `<button class="btn alt" data-del="${esc(r.id)}" aria-label="Remove request">Remove</button>` : ''}</span></li>`).join('')
     : '<li class="empty-q">The queue is empty. Be the one with taste.</li>';
 
   /* my rating */
@@ -438,6 +454,18 @@ $('rateForm').addEventListener('submit', async e => {
   saving = false; render();
 });
 
+let rolling = false;
+async function spinRandom() {
+  const el = eligible(); if (!db || !el.length || rolling) return;
+  const r = el[Math.floor(Math.random() * el.length)];
+  rolling = true; $('pullBtn').disabled = true;
+  if (!reduce && el.length > 1) {
+    for (let i = 0; i < 14; i++) { const x = el[i % el.length]; $('nextTitle').textContent = x.title + ' – ' + x.artist; $('nextBy').textContent = ''; await new Promise(f => setTimeout(f, 60 + i * 12)); }
+  }
+  $('nextTitle').textContent = r.title + ' – ' + r.artist;
+  rolling = false;
+  await spin(r);
+}
 async function spin(r) {
   if (!db || !r) return;
   const k = todayKey();
@@ -446,15 +474,14 @@ async function spin(r) {
     const ref = db.doc('songs/' + k);
     const snap = await ref.get();
     if (snap.exists) status('Someone already spun today\'s song.', 3500);
-    else await ref.set({day: k, title: r.title, artist: r.artist, link: r.link || '', req: r.id, by: me, byName: r.name || '', at: Date.now()});
+    else await ref.set({day: k, title: r.title, artist: r.artist, link: r.link || '', req: r.id, reqBy: r.by || '', by: me, byName: r.name || '', at: Date.now()});
     setDay(k);
   } catch { status('Today\'s song is already locked in.', 3500); }
   $('pullBtn').disabled = false;
 }
-$('pullBtn').onclick = () => spin(queue()[0]);
+$('pullBtn').onclick = spinRandom;
 $('queue').addEventListener('click', async e => {
-  const p = e.target.closest('[data-play]'), d = e.target.closest('[data-del]');
-  if (p) spin(queue().find(r => r.id === p.dataset.play));
+  const d = e.target.closest('[data-del]');
   if (d && db) { try { await db.doc('requests/' + d.dataset.del).delete(); } catch { status("Couldn't remove it.", 3000); } }
 });
 $('reqForm').addEventListener('submit', async e => {

@@ -18,7 +18,8 @@ One song a day. Everyone rates it 1–10. No accounts.
 ## Daily use
 
 - Anyone can add songs to the **Request box** (title, artist, optional Spotify track link).
-- Each morning the first person in clicks **Spin it** to make the next request today's song, or picks any request from the queue.
+- Each morning the first person in clicks **Spin a random song**: a random request from the queue becomes today's song.
+- Cooldown: whoever requested the most recent song sits out the next spin (matched by browser and by name).
 - Once spun, today's song is locked (the Firestore rules forbid edits). Everyone rates it 1-10.
 - **Play in Spotify** opens the track in the Spotify app; tracks with a Spotify link also get Spotify's player on the page.
   Browsers don't allow true autoplay, so starting playback takes one click.
