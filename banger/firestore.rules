@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // One song per day, doc id = YYYY-MM-DD. Anyone with the page can add or fix it, nobody can delete.
+    match /songs/{day} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.title is string && request.resource.data.title.size() <= 120
+        && request.resource.data.artist is string && request.resource.data.artist.size() <= 120
+        && request.resource.data.link is string && request.resource.data.link.size() <= 400;
+      allow delete: if false;
+    }
+    // One doc per voter (anonymous Firebase id). Only you can write your own votes.
+    match /ratings/{uid} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.scores is map
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40;
+    }
+  }
+}
